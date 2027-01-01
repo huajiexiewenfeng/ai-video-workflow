@@ -63,7 +63,7 @@ def demo(folder, media=False):
     expect("".join(c["text"] for c in chunks) == "这碗面是给谁的？店里只剩一个人了。今天我也坐下好好吃一顿。"
            and all(len(c["text"]) <= 10 for c in chunks), "speaker turns without text loss")
     summary = run(*py, dest / "av-rsi-review/scripts/compare.py", EX / "noon.csv", "--target", "C")
-    expect("8.00（第 1）→ 4.00（第 3）" in summary, "RSI")
+    expect("C  250  2  8.00" in summary, "RSI")
     (folder / "review.txt").write_text(summary, encoding="utf-8")
     print(summary)
     delivery = folder / "manifest-test"

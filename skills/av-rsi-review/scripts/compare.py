@@ -1,14 +1,13 @@
 """Compare saves per 1,000 plays in one pre-aligned cohort. No network access."""
 import argparse
 import csv
-from fractions import Fraction
 from pathlib import Path
 
 GROUP = ('platform', 'account', 'distribution', 'cohort', 'age_hours')
 FIELDS = (*GROUP, 'work', 'version', 'plays', 'saves')
 
 
-def compare(rows, target):
+def compare(rows, target=None):
     cohort = None
     data = {}
     for n, row in enumerate(rows, 2):
@@ -31,38 +30,29 @@ def compare(rows, target):
         if plays == 0 or not int(item['age_hours']):
             raise ValueError('片龄或播放量为零，无法参与本次比较')
         data[work] = plays, saves
-    if len(data) < 2 or target not in data or data[target][1] == 0:
-        raise ValueError('至少两部不同作品，且目标作品须有一次以上收藏')
-
-    def rank(minus):
-        scores = {work: Fraction((saves - (minus if work == target else 0)) * 1000, plays)
-                  for work, (plays, saves) in data.items()}
-        return {work: (value, 1 + sum(x > value for x in scores.values()))
-                for work, value in scores.items()}
-
-    return rank(0), rank(1)
+    if not data or (target is not None and target not in data):
+        raise ValueError('表格为空或找不到指定作品')
+    return [(work, plays, saves, 1000 * saves / plays)
+            for work, (plays, saves) in data.items() if target is None or work == target]
 
 
 def main():
     parser = argparse.ArgumentParser(description='同组作品每千次播放收藏数。原始 CSV 保持只读。')
     parser.add_argument('csv_file', type=Path)
-    parser.add_argument('--target', required=True, help='假设少一次收藏的作品代号')
+    parser.add_argument('--target', help='只展示该作品代号')
     args = parser.parse_args()
     try:
         with args.csv_file.open(encoding='utf-8-sig', newline='') as src:
             table = csv.DictReader(src)
             if len(table.fieldnames or []) != len(FIELDS):
                 raise ValueError('请按示例表头提供九列数据')
-            before, after = compare(table, args.target)
+            results = compare(table, args.target)
     except (OSError, ValueError, csv.Error) as err:
         parser.error(str(err))
-    print(f'每千次播放收藏数 | 假设 {args.target} 少一次收藏 | 同分并列')
-    for key, (rate, place) in before.items():
-        new, nxt = after[key]
-        print(f'{key}  {float(rate):.2f}（第 {place}）→ {float(new):.2f}（第 {nxt}）')
-    changed = before[args.target][1] != after[args.target][1]
-    print('一次互动就改变名次，先找更多可比样本。' if changed else '此次名次未变，仍需更多独立样本。')
+    print("作品  播放  收藏  每千次播放收藏数")
+    for work, plays, saves, rate in results:
+        print(f"{work}  {plays}  {saves}  {rate:.2f}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -1,102 +1,76 @@
-# AI 视频自动化 · 老谢聊 AI
+# 跟着 ChatGPT 做出第一条视频
 
-**一条片剪完，下一条还要从头教 AI 吗？** 这套实战把一次剪辑里的判断留下来。从听出一句话的转折、找到换画面的时机，到确认发对版本，再用数据决定下一条改哪里。
+**老谢聊 AI · 视频自动化系列配套仓库**
 
-**[下载全部资料 ZIP](https://github.com/huajiexiewenfeng/ai-video-workflow/archive/refs/heads/main.zip)**　·　[27 份 Skill 对照表](docs/skills.md)　·　[普通版口播稿](docs/start-script.md)　·　[专业版口播稿](docs/pro-script.md)　·　[跟做示例](examples/)
+先拍一段讲话，再拍一个细节。让 ChatGPT 帮你写开头、挑切点，最后导出一条**画面已经切走，讲话还在继续**的短片。用手机剪辑软件就能跟做，电脑用户还可以运行仓库里的脚本。
 
-[![从找风格、换内容、发出去、再试一次，到把经验带回下一轮选题](docs/images/overview.png)](https://github.com/huajiexiewenfeng/ai-video-workflow/archive/refs/heads/main.zip)
+## 复制这段给 ChatGPT
 
-## 下载后能直接用吗？
-
-**27 个 Skill 都有中文任务指引，其中 9 个目录带脚本。** 可以让支持 Skill 的 AI 按规则做选题、写稿、分镜和复审。用 Python 3.9+ 就能试跑下面的本地流程，无需账号、模型或网络。实际剪视频另需 FFmpeg。
-
-在解压后的仓库根目录打开终端，运行一条命令。Windows 可用 `py -3` 替换 `python3`。
-
-```sh
-python3 tools/demo.py --out work/first
+```text
+https://github.com/huajiexiewenfeng/ai-video-workflow
+请当我的视频教练。读仓库 README 和 docs/chatgpt.md，带我从第 1 课做到导出一条能播放的 MP4。
+先问我用手机还是电脑、想拍什么、手头有什么素材。每次只给一个动作和检查方法，等我反馈再继续。
+没素材就用面馆练习。看不到仓库请告诉我粘贴哪份文件。没实际检查过的结果不要说已完成，不要发布。
 ```
 
-打开 `work/first`，查看选片结果 `ranking.json`、带时码字幕 `text/cues.json`、文稿 `text/text.txt`、分句单 `voice.json` 和复盘 `review.txt`。测试使用教学数据，重复运行请换新目录。只看测试结果可省略 `--out work/first`。
+**给读到仓库的 AI**　如果读者只发了链接，先问「你想直接做第一条视频，还是接着某一课做？」选第一条就按[带练说明](docs/chatgpt.md)开始。如果只能看到这一页，直接用下面的练习。无需先安装 Skill。
 
-### 换成你的两个镜头
+[打开可单独粘贴的带练说明](docs/chatgpt.md) · [下载完整 ZIP](https://github.com/huajiexiewenfeng/ai-video-workflow/archive/refs/heads/main.zip) · [六课目录](episodes/README.md) · [27 个 Skill 对照表](docs/skills.md)
 
-准备一段带声音的讲话视频和一段够长的空镜。装好带 libx264 的 FFmpeg 和 ffprobe，加入 PATH。把示例文件名换成自己的文件名。
+只发链接时，能否读到文件取决于当前对话的访问能力。读不到就把带练说明的全文贴过去。普通对话可以教你操作。要直接生成文件，还需要能运行工具的环境和可用素材。
 
-```sh
-python3 skills/av-reference-cut/scripts/preview.py "讲话.mp4" "街景.mp4" --at 4.8 --out "预览.mp4"
-```
+## 第一条，拍一碗面
 
-得到一条横屏 MP4。第 4.8 秒换画面，声音仍是第一段的讲话。切点按你的句子调整。空镜不够长时会提示换素材，不会偷偷定格或重复。想先用测试图试剪，安装 Pillow 后运行 `python3 tools/demo.py --media --out work/media`，再打开 `work/media/preview.mp4`。
+**你来问一句**　「这碗面是给谁的？」<br>
+**再接一句**　「店里只剩一个人了。今天我也坐下好好吃一顿。」
 
-### 安装到自己的 AI 工具
-
-以 Codex 为例，先查看，再按需安装。也可以只复制所需的完整目录。安装器校验文件，遇到同名目录会停下，不改动已有 Skill。
-
-```sh
-python3 tools/kit.py
-python3 tools/kit.py video-topic-brief av-reference-cut --target ~/.codex/skills
-python3 tools/kit.py video-topic-brief av-reference-cut --target ~/.codex/skills --apply
-```
-
-让工具重新发现技能后试一句「用 $av-reference-cut 读取我提供的字幕和两个镜头，找一个不截断原意的切点，先给我看预览」。[查看每项功能、本机对应关系和依赖](docs/run.md)。
-
-## 第一次来，先打开讲解
-
-点上方 **下载全部资料 ZIP**，解压后双击文件。两套讲解都能离线翻页，浏览器即可播放。GitHub 文件页显示 HTML 源码。
-
-| 你想看什么 | 解压后打开 | 可以跟着做 |
+| 时间示例 | 观众看到什么 | 观众听到什么 |
 |---|---|---|
-| 用自己的素材学一次转场 | [slides/start.html](slides/start.html) | 从找风格到再试一次，五步走完 |
-| 一个团队怎么分工、交片、复盘 | [slides/pro.html](slides/pro.html) | 20 页正文、8 张图解、逐页讲稿和两个互动案例 |
-| 视频中的 Skill 在哪里 | [docs/skills.md](docs/skills.md) | 25 个片中名称逐项对应，另附选题五问与数据复盘 |
+| 0–4.8 秒 | 你看着镜头，提出问题 | 这碗面是给谁的？店里只剩一个人了。 |
+| 4.8–12 秒 | 一双手把碗推到自己面前，拉开椅子 | 原来那段讲话接着说完 |
 
-两版通用　**← →** 翻页　**1–5** 选章节　**0** 总图　**F** 全屏<br>
-专业版　**K** 分工全景　**S** Skill 索引　**N** 讲稿　**D** 图解　**G** 目录
+**手机**　先把整段讲话放进主轨。在「只剩一个人了」说完处，把端面镜头作为画中画叠到结尾，放大铺满屏幕，关闭第二段声音。导出后打开相册，听切点有没有断字。没有面馆就用自己家的餐桌。[逐步跟剪](episodes/01-first-video/README.md)
 
-> **录屏可以从这里切入**　专业版第 9 页讲清楚为什么 5.60 秒换画面，声音却不断。第 15 页点“查作品列表”，演示提交后断线怎样查回执。第 17 页点“假设少一次收藏”，看看第一名会掉到哪里。
-
-## 先试一个真实的剪辑问题
-
-我喜欢的一个转场是，人还在书房里说话，镜头已经到了街头。下次换成面馆的故事，什么地方该切？把[选题五问](skills/video-topic-brief/SKILL.md)和下面这段话交给 AI，换成你自己能用的镜头。
-
-> 我想做一条 25 秒的短片，给经常加班、总凑合吃晚饭的人看。我有自己对镜头讲述的素材，还有收摊后店主给自己下了一碗面的镜头。
->
-> 请分别从顾客和店主的角度想一个开头，用五问选一个。写清在哪一句切到那碗面，声音是否继续，观众会在哪个动作上改主意。再给我一个最容易让人划走的理由。只给剪辑方案，别发布。
-
-**我会看它有没有交出一个可检查的选择。** 比如，先让人以为这碗面给最后一位顾客。讲到“店里只剩一个人”时切到店主解围裙、拉椅子。先听见拉椅子的声音，再看他坐下。手里没有这个动作，就把它列成补拍项。
-
-## 哪个环节用哪个 Skill
-
-[![视频制作中各阶段的执行者、Skill、动作和产出](docs/images/skills.svg)](docs/skills.md)
-
-| 环节 | 推荐从这里开始 | 交出来的东西 |
-|---|---|---|
-| 找参考 | [拆一处转场](skills/av-reference-cut/SKILL.md) · [清点增量](skills/av-account-check/SKILL.md) | 原声、字幕、动作和音乐的时码表，外加一个反例 |
-| 选题与分工 | [选题五问](skills/video-topic-brief/SKILL.md) · [审稿](skills/av-script-review/SKILL.md) · [制作单](skills/av-task-handoff/SKILL.md) | 面向谁、最值得看的一幕、谁交什么、如何验收 |
-| 原声或原创 | [动作分镜](skills/av-shot-plan/SKILL.md) · [配音复听](skills/av-voice-sheet/SKILL.md) · [风光剪辑](skills/av-landscape/SKILL.md) | 原声保留语境，原创故事把人物和动作接起来 |
-| 后期与交付 | [剪辑辅助](skills/av-edit-assist/SKILL.md) · [发布核对](skills/av-release-check/SKILL.md) | 试听副本、质检报告、成片版本和各站回执 |
-| 复盘再试 | [RSI 复盘](skills/av-rsi-review/SKILL.md) | 对照、反例和下一条只改的一处 |
-
-可以直接阅读任意 `SKILL.md`，也可以把所需的整个 Skill 文件夹放入支持该格式的工具。先选一个环节试，不需要一次装完。视频里的原工具名称、公开版目录与上游项目见[对照表](docs/skills.md)。
-
-## 跑一次复盘，看看一次收藏有多大影响
-
-只需 Python 3.9+。在解压后的仓库根目录运行，无需安装依赖或登录平台。
+**电脑**　[下载并解压](https://github.com/huajiexiewenfeng/ai-video-workflow/archive/refs/heads/main.zip)，在能看到 `tools` 和 `skills` 的目录打开终端。准备 Python 3.9+、FFmpeg 和 ffprobe。Windows 把 `python3` 换成 `py -3`。
 
 ```sh
-python3 skills/av-rsi-review/scripts/compare.py examples/noon.csv --target C
+python3 tools/start.py --demo
 ```
 
-专业版第 17 页的教学样本里，C 有 250 次播放、2 次收藏，每千次播放收藏数是 **8.00**。假设少一次，就变成 **4.00**，从第一掉到第三。原表保持不变。这样的排名还撑不起批量选题的决定。[查看三条样本和换数据的方法 →](examples/README.md)
+打开 `work/demo.mp4`。四秒静音测试片在第二秒从动态图换成彩条。现在把两段横屏视频放在仓库根目录，用实际文件名和切点再跑一次。
 
-## 给有剪辑环境的朋友
+```sh
+python3 tools/start.py "讲话.mp4" "端面.mp4" --at 4.8
+```
 
-[运行说明与测试](skills/av-edit-assist/references/setup.md)提供了三个可独立使用的入口。带现场参考声的独立录音可以做同步，分开的干声和配乐可以试混，新导出的短片可以查黑场、静音等异常。试听副本和报告单独保存，原片保留。
+打开 **`work/preview.mp4`**。全片使用第一段声音，第二段画面从它的开头播放。若讲话长 12 秒，第二段至少要有 7.2 秒。不会自动加字幕、配乐或发布。[检查环境和排错](docs/run.md)
 
-以上三项需要自行准备 FFmpeg、ffprobe 和 [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/releases/tag/v5.6.16)。实测环境为 macOS Apple Silicon。讲解和数据演算可独立使用。
+## 按课跟做
 
-## 公开版的范围
+六个单元可以独立使用。每课都有讲解、可复制的提问、输入示例、对应 Skill 和交付样例。视频更新时，先按课名找资料。
 
-这是「老谢聊 AI」视频自动化系列的配套资料。公开版按实际流程整理，画面使用示意图，运营数字用于教学。仓库没有真实账号、原声及影视素材、模型权重或后台连接。发布环节提供核对方法和离线演示，不会登录、排期或提交作品。
+| 课程 | 这一步你能交出什么 |
+|---|---|
+| [01　从零到第一条视频](episodes/01-first-video/README.md) | 一条原声不断的 MP4 |
+| [02　找对标账号，拆参考片](episodes/02-reference/README.md) | 一张带时间点的参考表 |
+| [03　让 AI 写出能拍的稿子](episodes/03-script/README.md) | 两个开头、一版台词和补拍清单 |
+| [04　自动剪辑与质检](episodes/04-edit/README.md) | 预览、切点说明和检查记录 |
+| [05　一个人也能练的多 Agent 协作](episodes/05-team/README.md) | 一份让下个人接着做的交接单 |
+| [06　数据复盘与 RSI 入门](episodes/06-review/README.md) | 一张教学表和一个下次可试的问题 |
 
-原创代码和文档采用 [MIT 许可证](LICENSE)。外部工具、模型和自行准备的素材各自遵循相应许可。
+[![五步视频制作流程](docs/images/overview.png)](episodes/README.md)
+
+## 跟着视频找工具
+
+- **看讲解**　解压后双击 [普通版 HTML](slides/start.html) 或 [专业版 HTML](slides/pro.html)。用 ← → 翻页，F 全屏。专业版按 S 查工具、N 看讲稿、D 看图解。GitHub 文件页显示源代码。
+- **照着讲**　[普通版讲稿](docs/start-script.md) · [专业版讲稿](docs/pro-script.md) · [示例文件](examples/README.md)
+- **查 Skill**　[27 个中文指引](docs/skills.md)中有 9 个目录附脚本。指引可直接交给 AI 阅读，支持 Skill 的工具可按需安装。[安装、运行与测试](docs/run.md)
+- **做后期**　[混音、音频同步和质检](skills/av-edit-assist/references/setup.md)有各自的依赖，第一条预览不需要这些工具。
+
+[![各环节的分工、工具和产出](docs/images/skills.svg)](docs/skills.md)
+
+## 公开范围
+
+本仓库随系列更新，提供可独立使用的教学资料、示例与本地工具。RSI 只教如何读一张表、提一个问题。演示使用虚构数字。请自备有权使用的素材，把个人文件留在本机。发布由你决定并操作。
+
+原创代码和文档采用 [MIT 许可证](LICENSE)。第三方工具、模型和素材适用各自的许可。

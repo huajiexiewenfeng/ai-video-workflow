@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -22,7 +23,8 @@ def checked(command):
 
 
 def tool(value):
-    found = shutil.which(value)
+    search = os.environ.get("AV_FFMPEG_BIN") if value in ("ffmpeg", "ffprobe") else None
+    found = shutil.which(value, path=search)
     if not found:
         raise ValueError(f"Executable not found: {value}")
     return str(Path(found).resolve())
