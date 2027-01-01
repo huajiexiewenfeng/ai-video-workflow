@@ -6,6 +6,40 @@
 
 [![从找风格、换内容、发出去、再试一次，到把经验带回下一轮选题](docs/images/overview.png)](https://github.com/huajiexiewenfeng/ai-video-workflow/archive/refs/heads/main.zip)
 
+## 下载后能直接用吗？
+
+**27 个 Skill 都有中文任务指引，其中 9 个目录带脚本。** 可以让支持 Skill 的 AI 按规则做选题、写稿、分镜和复审。用 Python 3.9+ 就能试跑下面的本地流程，无需账号、模型或网络。实际剪视频另需 FFmpeg。
+
+在解压后的仓库根目录打开终端，运行一条命令。Windows 可用 `py -3` 替换 `python3`。
+
+```sh
+python3 tools/demo.py --out work/first
+```
+
+打开 `work/first`，查看选片结果 `ranking.json`、带时码字幕 `text/cues.json`、文稿 `text/text.txt`、分句单 `voice.json` 和复盘 `review.txt`。测试使用教学数据，重复运行请换新目录。只看测试结果可省略 `--out work/first`。
+
+### 换成你的两个镜头
+
+准备一段带声音的讲话视频和一段够长的空镜。装好带 libx264 的 FFmpeg 和 ffprobe，加入 PATH。把示例文件名换成自己的文件名。
+
+```sh
+python3 skills/av-reference-cut/scripts/preview.py "讲话.mp4" "街景.mp4" --at 4.8 --out "预览.mp4"
+```
+
+得到一条横屏 MP4。第 4.8 秒换画面，声音仍是第一段的讲话。切点按你的句子调整。空镜不够长时会提示换素材，不会偷偷定格或重复。想先用测试图试剪，安装 Pillow 后运行 `python3 tools/demo.py --media --out work/media`，再打开 `work/media/preview.mp4`。
+
+### 安装到自己的 AI 工具
+
+以 Codex 为例，先查看，再按需安装。也可以只复制所需的完整目录。安装器校验文件，遇到同名目录会停下，不改动已有 Skill。
+
+```sh
+python3 tools/kit.py
+python3 tools/kit.py video-topic-brief av-reference-cut --target ~/.codex/skills
+python3 tools/kit.py video-topic-brief av-reference-cut --target ~/.codex/skills --apply
+```
+
+让工具重新发现技能后试一句「用 $av-reference-cut 读取我提供的字幕和两个镜头，找一个不截断原意的切点，先给我看预览」。[查看每项功能、本机对应关系和依赖](docs/run.md)。
+
 ## 第一次来，先打开讲解
 
 点上方 **下载全部资料 ZIP**，解压后双击文件。两套讲解都能离线翻页，浏览器即可播放。GitHub 文件页显示 HTML 源码。
@@ -59,7 +93,7 @@ python3 skills/av-rsi-review/scripts/compare.py examples/noon.csv --target C
 
 [运行说明与测试](skills/av-edit-assist/references/setup.md)提供了三个可独立使用的入口。带现场参考声的独立录音可以做同步，分开的干声和配乐可以试混，新导出的短片可以查黑场、静音等异常。试听副本和报告单独保存，原片保留。
 
-需要自行准备 FFmpeg、ffprobe 和 [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/releases/tag/v5.6.16)。实测环境为 macOS Apple Silicon。讲解和数据演算可独立使用。
+以上三项需要自行准备 FFmpeg、ffprobe 和 [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/releases/tag/v5.6.16)。实测环境为 macOS Apple Silicon。讲解和数据演算可独立使用。
 
 ## 公开版的范围
 

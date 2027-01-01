@@ -12,3 +12,5 @@ description: 使用本地 FFmpeg 与 ffmpeg-skill 核验短片，按素材条件
 - **qc** 对新导出检查时长、画幅、音轨和内容异常。黑场或静音标记需要回到对应时码复核。
 
 工具只写建议和试听副本。报告缺失、出现警告或失败时保留原轨，写清人工复核点。渲染返回成功不代表质检通过。
+
+使用其他剪辑命令时可查 [ffmpeg-skill 5.6.16 原始说明](references/ffmpeg-skill.md) 与[许可](references/ffmpeg-LICENSE.txt)。本文档仅供查阅，二进制和额外工具仍需自备。
