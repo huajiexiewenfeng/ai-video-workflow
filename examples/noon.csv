@@ -1,0 +1,4 @@
+platform,account,distribution,cohort,work,version,age_hours,plays,saves
+demo,channel-A,organic,noon,A,1,22,1200,7
+demo,channel-A,organic,noon,B,1,22,500,3
+demo,channel-A,organic,noon,C,2,22,250,2

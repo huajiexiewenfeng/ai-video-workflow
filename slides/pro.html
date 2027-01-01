@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 视频自动化 · 专业版 · 老谢聊 AI</title>
+<style>
+:root{--ink:#152e39;--teal:#006c62;--sheet:#fffcf4;--soft:#506469;--line:#dcded4;--accent:#ff714e;font-size:min(.0625vw,.111111dvh);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--sheet)}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;font-size:28rem;background:radial-gradient(#253e4311 .9px,transparent 1.2px) 50% 50%/22rem 22rem}
+button{padding:0;cursor:pointer;color:inherit;background:none;border:0;font:inherit;touch-action:manipulation;transition:transform .16s,background .16s}button:focus-visible{outline:5rem solid #178b87;outline-offset:5rem}svg{vertical-align:middle}h1,h2,p{margin:0}
+#app{width:1600rem;height:900rem;position:relative}
+header,footer,.brand,.action,.topnav,.navitem,.next,.caption,.stepname,.task{display:flex;align-items:center}
+header,footer{position:absolute;left:57rem;right:57rem;justify-content:space-between;z-index:2}
+header{top:33rem;height:54rem}footer{bottom:30rem;height:64rem}
+.brand{gap:14rem;font-weight:680;font-size:25rem;letter-spacing:.3rem}.brand svg{width:54rem;height:48rem}.topnav{gap:16rem}
+.action{font-size:22rem;gap:10rem;font-weight:590;padding:11rem 17rem;border:2rem solid #d6dcd2;border-radius:15rem;background:#fffdf8}
+.action:hover,.navitem:hover{background:#e5f4ed}.action svg,.next svg{width:25rem;height:25rem}
+.next{padding:16rem 26rem;border-radius:18rem;background:var(--ink);color:white;gap:14rem;font-weight:620;font-size:24rem}.next svg{stroke:white}.next:hover{background:var(--teal)}
+main{position:absolute;left:0;top:96rem;width:100%;height:680rem}
+.intro{text-align:center;margin-top:3rem}.intro h1{display:inline-block;font-size:86rem;line-height:1.18;font-weight:820;letter-spacing:-3rem;position:relative}
+.intro h1 span{font-family:Arial,sans-serif;letter-spacing:-5rem;color:var(--teal);font-size:94rem;font-weight:900}
+.intro h1 svg{width:55rem;height:55rem;position:absolute;right:-69rem;top:-1rem}
+.intro p{font-size:31rem;line-height:1.4;color:#405761;font-weight:520;margin-top:13rem}
+.flow{display:flex;position:absolute;top:219rem;left:66rem;right:66rem;justify-content:space-between}
+.card{position:relative;background:white;border:3rem solid var(--ink);border-radius:31rem;width:248rem;height:322rem;box-shadow:0 7rem 0 var(--ink);display:flex;flex-direction:column;align-items:center}
+.card:hover,.card:focus-visible{transform:translateY(-9rem);box-shadow:0 9rem 0 var(--ink)}.card:hover strong{color:var(--teal)}
+.pic{width:100%;height:194rem;border-radius:28rem 28rem 0 0;background:var(--t);display:grid;place-items:center}
+.pic svg{height:179rem;width:218rem;margin-top:5rem}
+.num{position:absolute;top:-23rem;left:17rem;border:3rem solid var(--ink);background:#fffef8;border-radius:50%;width:57rem;height:57rem;display:grid;place-items:center;font:800 31rem/1 Arial,sans-serif}
+.card strong{font-size:37rem;line-height:1.3;letter-spacing:-1rem;font-weight:750;margin-top:15rem}
+.card small{font-size:22rem;margin-top:6rem;font-weight:540;color:#455960}
+.forward{position:absolute;width:38rem;top:151rem;right:-51rem;pointer-events:none}
+.return{overflow:visible;position:absolute;width:1224rem;top:554rem;left:188rem;height:109rem}
+.looptext{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:592rem;display:flex;align-items:center;gap:13rem;padding:9rem 26rem;background:var(--sheet);border-radius:30rem;font-size:28rem;font-weight:690;color:var(--teal)}.looptext svg{width:34rem}
+.caption{font-size:21rem;color:var(--soft);gap:10rem}.caption kbd{border:1.5rem solid #d2d8cf;border-bottom:3rem solid #c3cbc3;border-radius:8rem;padding:3rem 10rem;background:white;font:600 19rem/1.4 Arial}
+.detail{padding:25rem 76rem 0}.stepname{font-size:29rem;color:var(--teal);font-weight:700;gap:14rem}.stepname em{width:46rem;height:46rem;display:grid;place-items:center;border-radius:50%;background:var(--t);color:var(--ink);font:800 26rem Arial;border:2rem solid var(--ink)}
+.detail h1{font-size:60rem;line-height:1.32;font-weight:780;letter-spacing:-1.7rem;margin-top:13rem}
+.spread{display:grid;grid-template-columns:790rem 1fr;gap:53rem;align-items:center;margin-top:37rem}
+.scene{height:450rem;background:var(--t);border:3rem solid var(--ink);border-radius:34rem;overflow:hidden;position:relative;box-shadow:0 6rem 0 var(--ink)}
+.scene>svg{width:100%;height:100%;display:block}
+.words{display:grid;gap:29rem}.words h2{font-size:35rem;font-weight:740;line-height:1.3;margin:0 0 7rem}.words p{font-size:26rem;line-height:1.55;color:#354f58;font-weight:500}
+.words .line{border-left:7rem solid var(--mark);padding-left:21rem}
+.callout{padding:19rem 22rem;font-size:27rem;border-radius:17rem;background:var(--t);font-weight:660;line-height:1.45}
+.steplist{display:flex;gap:12rem}.navitem{font-size:22rem;gap:10rem;font-weight:610;padding:12rem 16rem;border-radius:15rem}.navitem b{font:700 20rem Arial;display:grid;place-items:center;border-radius:50%;width:31rem;height:31rem;background:#fff;border:1.8rem solid #adbdbb}
+.navitem.active{background:var(--t);color:var(--ink)}.navitem.active b{border-color:var(--ink);background:var(--ink);color:white}
+.detail+footer{border-top:1.5rem solid var(--line);height:90rem;padding-top:22rem}.homehint{font-weight:650;color:var(--teal);margin-right:14rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-aspect-ratio: 5/6){
+:root{font-size:.19vw}body{display:block}#app{width:100%;height:auto;padding:23rem}header,main,footer,.flow,.looptext{position:static;width:auto;height:auto;transform:none}
+.brand{font-size:19rem;gap:7rem}.brand svg{width:37rem}.action{font-size:18rem;padding:8rem;gap:4rem}.topnav{gap:5rem}
+.intro{margin:35rem 0}.intro h1,.intro h1 span{font-size:53rem}.intro h1 svg{width:31rem;right:-42rem;top:-9rem}.intro p{font-size:22rem}
+.flow{display:grid;gap:22rem}.card{width:480rem;height:121rem;display:grid;grid-template-columns:157rem 1fr;grid-template-rows:65rem 40rem;align-content:center;border-radius:24rem;box-shadow:0 4rem 0 var(--ink)}
+.pic{grid-row:1/3;height:115rem;border-radius:21rem 0 0 21rem}.pic svg{height:106rem;width:130rem}.card strong{font-size:30rem;margin:0;align-self:end}.card small{font-size:22rem;margin:0}.num{width:41rem;height:41rem;top:-7rem;left:-7rem;font-size:22rem}.return,.forward,.caption{display:none}.looptext{font-size:21rem;padding:23rem 0;justify-content:center}
+footer{margin:3rem 0 20rem;justify-content:center}.detail{padding:22rem 0}.detail h1{font-size:38rem}.stepname{font-size:24rem}.spread{display:block;margin-top:23rem}.scene{width:100%;height:271rem}.words{margin-top:28rem;gap:21rem}.words h2{font-size:27rem}.words p,.callout{font-size:23rem}.detail+footer{height:auto;display:grid;gap:22rem;justify-items:center}.steplist{width:100%;gap:4rem;justify-content:center}.navitem{padding:7rem 6rem;flex-direction:column;font-size:18rem}
+}
+
+.idcard{display:grid;grid-template-columns:550rem 1fr;gap:52rem;align-items:center;padding:45rem 100rem 70rem}
+.idcard .photo svg{width:100%}.idcard h1{font-size:116rem;font-family:Arial;font-weight:850;letter-spacing:-5rem;line-height:1.1}.idcard h2{font-size:51rem;font-weight:700;color:var(--teal);margin:16rem 0 46rem}
+.idcard p{font-size:32rem;margin:18rem 0;font-weight:520}.idcard p strong{font-size:45rem;color:var(--ink);font-weight:800}
+.badge{display:inline-block;width:max-content;background:#ffdc74;border:3rem solid var(--ink);padding:7rem 21rem;font-size:25rem;font-weight:650;border-radius:40rem;transform:rotate(-3deg);margin-bottom:20rem}
+.stage .topnav,.stage footer{opacity:0;transition:opacity .16s}.stage .topnav:hover,.stage footer:hover,.stage .topnav:focus-within,.stage footer:focus-within{opacity:1}
+@media(max-aspect-ratio:5/6){.idcard{display:flex;flex-direction:column;padding:30rem 0;gap:15rem;text-align:center}.idcard .photo svg{width:338rem}.idcard h1{font-size:73rem}.idcard h2{font-size:29rem;margin:4rem 0}.idcard p{font-size:23rem}.idcard p strong{font-size:28rem}.action{gap:4rem;padding:6rem}.topnav{gap:4rem}.brand{font-size:18rem}}
+
+:root{font-size:min(.0625vw,.11111dvh);-webkit-text-size-adjust:100%}
+body{font-variant-numeric:tabular-nums}
+button{touch-action:manipulation}
+.brand b{background:#c7f1e4;font-size:20rem;color:#005f57;padding:5rem 12rem;border-radius:9rem;letter-spacing:.5rem}
+.topnav{gap:11rem}.topnav .action{padding:10rem 15rem}.action:hover,.titem:hover,.entry:hover,.cue:hover{background:#e6f5ed}
+.detail{padding-top:23rem}.stepname{height:50rem}.substep{font:640 21rem/1 Arial;color:#657774;border-left:2rem solid #ccd4cd;padding:1rem 0 1rem 15rem;margin-left:4rem;letter-spacing:.6rem}
+.cue{margin-left:auto;display:flex;gap:12rem;align-items:center;font:600 20rem/1.25 "SFMono-Regular",Consolas,monospace;color:#405b60;border-radius:13rem;padding:6rem 9rem;background:var(--sheet)}
+.cue b{font:750 19rem/1.25 Arial;padding:4rem 10rem;border:1.6rem solid #aac8bc;color:var(--teal);border-radius:9rem}.cue svg{width:20rem;height:20rem}
+.detail h1{font-size:56rem;margin-top:11rem;letter-spacing:-1.55rem;text-wrap:balance}.spread{margin-top:36rem;gap:48rem}.words{gap:25rem}.words h2{font-size:33rem}.words p{font-size:26rem;line-height:1.55}.words .line{padding-left:20rem}
+.callout{font-size:26rem;padding:17rem 20rem;text-wrap:pretty}
+.turn,.noteturn{display:flex;align-items:center;gap:23rem}.pages{font:660 22rem/1 Arial;color:var(--soft);letter-spacing:.4rem}
+.idcard h1{font:800 76rem/1.3 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-2rem}.idcard h2{font-size:30rem;margin:30rem 0}.idcard p{font-size:28rem;color:var(--soft)}.badge{margin-bottom:30rem}
+.demo{display:flex;position:absolute;bottom:24rem;left:36rem;right:36rem;align-items:center;justify-content:space-between;padding-top:17rem;border-top:2rem solid #203f4a36}
+.demo strong{font-size:26rem;letter-spacing:.2rem}.demo button{font-size:24rem;border-radius:15rem;font-weight:680;display:flex;align-items:center;gap:14rem;padding:13rem 22rem;background:var(--ink);color:white}.demo button:hover{background:var(--teal)}.demo svg{stroke:white;width:25rem;height:25rem}
+.modal{overflow:hidden}dialog{border:3rem solid var(--ink);padding:32rem 40rem 36rem;border-radius:30rem;box-shadow:0 7rem var(--ink);background:var(--sheet);color:var(--ink);height:812rem;width:1472rem;max-width:98vw;max-height:96dvh;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#102a36aa;backdrop-filter:blur(6px)}
+.head,.head h2,.tabs,.tocrow{display:flex;align-items:center;gap:20rem}.head{margin-bottom:22rem}.head h2{font-size:37rem;gap:13rem}.head svg{width:38rem;height:38rem}.where{font-size:21rem;font-weight:600;color:var(--soft)}.dismiss{margin-left:auto;font-size:22rem}
+.scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#c9d3cd transparent;scrollbar-width:thin;padding:3rem 6rem 8rem 0}
+.tabs{gap:10rem;margin-bottom:19rem}.tabs button,.tocrow button{font-size:23rem;font-weight:650;border-radius:13rem;padding:10rem 23rem;background:#edece2;white-space:nowrap}
+.tabs button[aria-pressed=true],.tocrow button:hover{color:white;background:var(--teal)}
+.tabs button:hover{box-shadow:inset 0 0 0 2rem var(--teal)}
+.hint{font-size:24rem;line-height:1.6;border-left:6rem solid var(--teal);padding:12rem 21rem;background:#e5f5eb;border-radius:0 16rem 16rem 0;margin-bottom:13rem}
+.entry{width:100%;display:grid;grid-template-columns:383rem 1fr 132rem;align-items:center;text-align:left;gap:24rem;border-bottom:2rem solid #deded3;padding:16rem 14rem;font-size:23rem;color:#39545b;line-height:1.5}
+.entry strong{font:670 23rem/1.4 "SFMono-Regular",Consolas,monospace;color:var(--ink);display:block;overflow-wrap:anywhere}.entry i,.entry em{font-style:normal;font-size:20rem;font-weight:630;color:var(--teal)}.entry em{display:flex;gap:8rem;align-items:center;justify-content:flex-end}.entry svg{width:22rem;height:22rem}
+.chart{width:1570rem;height:860rem;padding:16rem 28rem 22rem}.chart .head{margin:0 0 13rem}.chart h2{font-size:30rem}.chart .tabs{justify-content:center;position:absolute;margin:0 auto;left:250rem;right:220rem;top:20rem}.chart .tabs button{font-size:21rem;padding:9rem 14rem}.chart .where{display:none}
+.fig{flex:1;min-height:0;text-align:center}.fig img{width:100%;height:100%;object-fit:contain}
+.notes{width:1168rem;height:auto;max-height:820rem;padding:42rem 62rem}.note h3{margin:15rem 0 28rem;font-size:39rem;line-height:1.4;color:var(--teal)}.note p{margin:20rem 0;font-size:30rem;font-weight:530;line-height:1.72}.ref,.credit,.note .credit{margin:25rem 0 5rem;color:#4c6067;line-height:1.6;font-size:21rem}.credit a{color:var(--teal)}.noteturn{margin-top:24rem;padding-top:20rem;border-top:2rem solid #dddcd1;justify-content:space-between;font-size:21rem}
+.tocrow{font-size:21rem;font-weight:600;color:var(--soft);margin:2rem 0 28rem}.tocrow button{color:var(--ink)}.tocgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:17rem}
+.ctitle{font-weight:750;background:var(--t);border:2rem solid var(--ink);font-size:26rem;border-radius:16rem;width:100%;padding:14rem 0;margin-bottom:12rem}
+.titem{display:flex;align-items:baseline;gap:11rem;padding:14rem 10rem;width:100%;font-size:22rem;line-height:1.45;font-weight:560;text-align:left;border-bottom:1.5rem solid #d2dbd6;text-wrap:pretty}
+.titem b{font:680 18rem/1 Arial;color:var(--teal)}.titem.here{background:var(--t);font-weight:720;border-radius:11rem}
+@media(max-aspect-ratio:5/6){
+body{font-size:23rem}#app{padding:20rem 22rem}header{display:grid;gap:13rem}footer{margin:12rem auto}.brand{font-size:22rem}.brand b{font-size:16rem}.brand svg{height:35rem}.topnav{gap:7rem;justify-content:space-between;width:482rem}.topnav .action{font-size:18rem;padding:8rem 12rem;border-radius:11rem}.topnav svg{display:none}
+.intro p{font-size:21rem}.intro h1,.intro h1 span{font-size:48rem}.flow{gap:20rem}.flow .card{height:111rem}.pic{height:105rem}.stepname{height:auto;flex-wrap:wrap;gap:10rem}.substep{font-size:18rem}.cue{width:100%;margin:0;gap:7rem;justify-content:flex-start;text-align:left;font-size:15rem;overflow-wrap:anywhere;padding:3rem 0}.cue b{font-size:16rem}.cue svg{width:17rem;flex-shrink:0}
+.detail{padding-top:27rem}.detail h1{font-size:35rem;letter-spacing:-1rem;line-height:1.35}.spread{margin-top:20rem}.words{gap:22rem}.words h2{font-size:26rem}.words p,.callout{font-size:22rem}.detail+footer{padding-top:15rem}.navitem{font-size:17rem;gap:7rem}.demo{bottom:12rem;left:22rem;right:22rem;padding-top:8rem}.demo strong,.demo button{font-size:16rem}.demo button{padding:9rem 14rem;border-radius:10rem;gap:8rem}.demo svg{height:17rem;width:17rem}
+.idcard h1{font-size:40rem}.idcard h2{font-size:24rem}.idcard p{font-size:22rem}
+dialog,.notes,.chart{padding:20rem;width:96vw;height:90dvh;max-height:91dvh;border-radius:20rem}.head{gap:8rem}.head h2,.chart .head h2{font-size:26rem}.head h2 svg{width:24rem;height:24rem}.where{display:none}.dismiss{font-size:18rem;padding:8rem 12rem}
+.tabs,.chart .tabs{position:static;flex-wrap:wrap;gap:8rem;justify-content:flex-start;margin:0 0 14rem}.tabs button,.chart .tabs button{font-size:18rem;padding:6rem 10rem;border-radius:10rem}
+.hint{font-size:20rem;padding:10rem 14rem}.entry{grid-template-columns:1fr 88rem;gap:4rem;font-size:20rem;padding:15rem 6rem}.entry span:nth-child(2){grid-column:1/-1}.entry em{grid-column:2;grid-row:1;font-size:16rem}.entry strong{font-size:19rem}.entry i{font-size:17rem}
+.tocgrid{grid-template-columns:1fr;gap:14rem}.titem{font-size:21rem}.ctitle{font-size:23rem}.tocrow{margin:0 0 20rem;font-size:18rem}.tocrow span{display:none}.note h3{font-size:26rem}.note p{font-size:22rem}.ref,.credit,.note .credit{font-size:18rem}.noteturn{font-size:18rem;gap:0}.noteturn button{font-size:18rem}
+.fig{overflow:auto;text-align:left;background:#e8ede4;display:flex;align-items:center}.fig img{width:1150rem;height:auto;max-height:100%;flex-shrink:0}
+}
+@media(min-aspect-ratio:5/6){.stage .topnav,.stage footer{opacity:0}.stage .topnav:hover,.stage footer:hover,.stage .topnav:focus-within,.stage footer:focus-within{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.scene>svg{animation:in .16s ease-out}@keyframes in{from{opacity:.7;transform:translateY(3rem)}to{opacity:1;transform:translateY(0)}}}
+.mapbutton{display:block;width:100%;height:100%;cursor:zoom-in}
+@media(min-aspect-ratio:5/6){
+.toc{height:846rem}
+.toc .head{margin-bottom:13rem}
+.tocrow{margin-bottom:16rem}
+.titem{font-size:21rem;line-height:1.37;padding:11rem 8rem}
+.chart .tabs{left:220rem;right:190rem;gap:8rem}.chart .tabs button{padding:9rem 12rem}
+}
+@media(max-aspect-ratio:5/6){
+:root{font-size:.19vw}
+.stage .topnav,.stage footer{opacity:1}
+.overview .mapbutton{width:1150rem;flex-shrink:0}
+.overview img{height:100%}
+}
+#pop{color:var(--teal);font-weight:660}
+@media(max-aspect-ratio:5/6){
+.entry em{white-space:nowrap;gap:3rem}
+.entry svg{width:17rem}
+.noteturn button{font-size:17rem;padding:9rem}
+.noteturn svg{width:17rem}
+}
+</style></head><body>
+<div id="app" aria-label="视频自动化专业版演示"></div>
+<dialog id="panel" aria-labelledby="paneltitle"></dialog>
+<script>
+
+const ink='#152e39',paper='#fffdf6',jade='#008373',sun='#ffc441',rose='#ff7958',blue='#69aff5',mint='#70d9b5';
+const $=s=>document.querySelector(s);
+const art=(d,v='0 0 220 180')=>'<svg aria-hidden="true" viewBox="'+v+'" fill="none" stroke="'+ink+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">'+d+'</svg>';
+function label(x,y,size,s,weight=650,color=ink,align='middle'){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+align+'" font-weight="'+weight+'" stroke="none" fill="'+color+'">'+s+'</text>'}
+const group=(x,y,k,body)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+body+'</g>';
+const star='<path fill="#ffca3c" d="M24 1Q26 22 46 24Q26 26 24 47Q22 26 2 24Q22 22 24 1Z"/>';
+const icon=d=>art(d,'0 0 40 40').replace('4.2','3.2');
+const arrow=icon('<path d="M4 20H35M22 7L35 20L22 33"/>');
+const back=icon('<path d="M36 20H5M18 7L5 20L18 33"/>');
+const replay=icon('<path d="M6 16A15 15 0 1 1 8 29M5 5V17H17"/>');
+const brand=art('<rect x="3" y="7" width="44" height="35" rx="11" fill="#ff8059"/><path d="M21 16L34 24L21 33Z" fill="#fff" stroke-width="2.4"/>'+group(36,0,.4,star),'0 0 57 49');
+const camera='<rect x="0" y="0" width="110" height="86" rx="13" fill="#fffdf6"/><rect x="10" y="10" width="90" height="55" rx="6" fill="#80dabb"/><path d="M47 23L72 37L47 52Z" fill="white"/><path d="M13 76H60M90 76H96" stroke-width="4"/>';
+const mag='<path d="M121 104L170 155Q180 166 190 156Q198 147 189 138L139 87" fill="#fa805f"/><circle cx="102" cy="72" r="52" fill="#f6ffff"/><circle cx="102" cy="72" r="41" fill="#97e5d3"/><path d="M72 64Q76 48 93 43" stroke="#fff" stroke-width="7"/><path d="M94 55L122 72L94 89Z" fill="#fffdf6"/>';
+const clip='<rect x="40" y="46" width="137" height="104" rx="13" fill="#ff8059"/><path d="M40 79H177" /><path d="M40 48V29Q40 20 48 20H170Q177 20 177 28V48Z" fill="#fff" transform="rotate(-11 40 48)"/><path d="M49 47L68 20H90L70 47M103 47L122 20H144L124 47" fill="#152e39" transform="rotate(-11 40 48)"/><path d="M44 76L65 49H86L65 76M98 76L120 49H143L122 76M154 76L175 50V76" fill="#152e39"/><path d="M94 94L130 113L94 134Z" fill="#fff"/>';
+const plane='<path d="M24 78L192 21L146 155L101 110L73 140L70 97Z" fill="#fffef8"/><path d="M71 97L192 21L101 110" fill="#79b8f6"/><path d="M73 140L86 96L102 109Z" fill="#397bdb"/><path d="M71 97L73 140M86 96L192 21" /><path d="M21 128L46 113M53 159L68 148M30 155L49 137" stroke="#246da9"/>';
+const graph='<rect x="25" y="26" width="155" height="124" rx="17" fill="#fffdf7"/><path d="M26 55H180"/><circle cx="41" cy="41" r="4" fill="#ff7859" stroke="none"/><circle cx="55" cy="41" r="4" fill="#ffc83f" stroke="none"/><path d="M47 130V104H67V130ZM84 130V84H104V130ZM121 130V66H141V130Z" fill="#75d9b4"/><g transform="translate(124,89)"><circle cx="37" cy="37" r="36" fill="#ffcb4c"/><path d="M20 39A18 18 0 1 1 27 52M19 24V40H34"/></g>';
+const loop='<g stroke-width="19"><path d="M47 79A64 64 0 0 1 155 46" stroke="#007869"/><path d="M173 102A64 64 0 0 1 66 134" stroke="#ed7048"/></g><path d="M132 59L176 70L173 23Z" fill="#007869" stroke="#007869"/><path d="M88 119L44 108L46 155Z" fill="#ed7048" stroke="#ed7048"/>'+group(77,56,1.4,star);
+const pictures=[group(20,65,.87,camera)+mag+group(153,11,.74,star),group(7,17,.95,clip)+group(151,95,1.05,star)+group(182,83,.38,star),plane+group(32,15,.7,star),graph+group(161,10,.75,star),loop];
+const room='<rect width="300" height="206" fill="#ffdda4"/><rect x="17" y="18" width="90" height="149" rx="3" fill="#e1a363"/><path d="M17 72H107M17 125H107M31 58V32M44 58V41M73 56L62 33M33 111V87M71 111V92" stroke="#764933" stroke-width="10"/><rect x="223" y="20" width="60" height="73" fill="#fff9e7"/><circle cx="254" cy="48" r="13" fill="#ff7e58"/><path d="M225 85L250 61L280 91" fill="#63c2a5"/><path d="M68 206Q74 134 154 129Q225 130 237 206" fill="#51bda4"/><path d="M135 115V143Q149 161 170 143V110" fill="#f8b58f"/><rect x="114" y="40" width="78" height="89" rx="35" fill="#ffc69e"/><path d="M115 88Q85 39 137 29Q183 6 198 47L191 72L169 53Q155 74 115 70Z" fill="#243740"/><path d="M133 84V87M172 84V87M145 106Q153 113 162 105"/><circle cx="133" cy="85" r="15"/><circle cx="173" cy="85" r="15"/><path d="M149 85H158"/><rect x="68" y="142" width="30" height="50" rx="14" fill="#4f626a"/><path d="M83 191V205"/>';
+const street='<rect width="300" height="206" fill="#a5dbe9"/><circle cx="212" cy="46" r="26" fill="#ffdb6f" stroke="none"/><path d="M0 0L67 29V140L0 184M300 31L237 40V139L300 167" fill="#86b9c8"/><path d="M67 63H106V129L67 140M237 73H206V131L237 139" fill="#fff7de"/><path d="M0 37L67 55M0 75L67 82M260 50V82M279 47V79M82 79V94"/><path d="M0 172L106 126L206 126L300 150V206H0Z" fill="#fbdaa5"/><path d="M0 204L114 130M300 188L199 129" stroke="#ce9956"/><path d="M115 174L109 202M134 170L142 204M172 170L164 202M188 170L196 204" stroke-width="11"/><path d="M103 176L107 125Q123 106 139 124L145 176Z" fill="#fff7df"/><circle cx="123" cy="102" r="17" fill="#243740"/><path d="M158 178L164 115Q180 105 196 116L203 178Z" fill="#fb8060"/><circle cx="179" cy="94" r="17" fill="#243740"/><path d="M134 132L151 154L167 132" stroke-width="8"/>';
+const frame=(x,y,img)=>'<svg x="'+x+'" y="'+y+'" width="300" height="206" viewBox="0 0 300 206">'+img+'</svg><rect x="'+x+'" y="'+y+'" width="300" height="206" fill="none"/>';
+const tag=(x,y,w,word,b='#fffdf6',c=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="55" rx="27" fill="'+b+'" stroke="none"/>'+label(x+w/2,y+37,25,word,680,c);
+const right=(x,y)=>group(x,y,1,'<path d="M0 0H38M25 -13L38 0L25 13"/>');
+const big=d=>art(d,'0 0 790 450');
+
+function example(){return big(frame(55,74,room)+frame(435,74,street)+right(375,175)+label(205,53,27,'先在书房里讲')+label(585,53,27,'画面切到街上')+'<path d="M57 327H733" stroke="#c58c25" stroke-width="3"/>'+Array.from({length:75},(_,j)=>{let h=6+Math.abs(Math.sin(j*.38)*Math.cos(j*.95))*23;return '<path d="M'+(62+j*9)+' '+(327-h)+'v'+h*2+'" stroke="#986014" stroke-width="5"/>'}).join('')+label(395,412,32,'画面换了，说话声还在',750));
+}
+function home(){return '<main><div class="intro"><h1><span>AI</span> 视频自动化'+art(group(0,2,.79,star)+group(31,26,.38,star),'0 0 54 54')+'</h1><p>用原声短片走一遍流程 · 画面和运营数据为教学示例</p></div><div class="flow">'+steps.map(([title,sub],j)=>'<button data-n="'+first(j+1)+'" class="card" style="'+styleFor(j)+'"><div class="pic">'+art(covers[j])+'</div><div class="num">'+(j+1)+'</div><strong>'+title+'</strong><small>'+sub+'</small>'+(j===4?'':'<div class="forward">'+arrow+'</div>')+'</button>').join('')+'</div><svg class="return" viewBox="0 0 1224 109" fill="none" stroke="#087969" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1222 5V50Q1222 83 1189 83H35Q2 83 2 50V12" stroke-dasharray="10 12"/><path d="M-11 24L2 7L15 24"/></svg><div class="looptext">'+replay+'把观众的反应，带回下一次选题</div></main><footer><div class="caption"><span class="homehint">点任意一章展开</span><kbd>1 – 5</kbd>直达章节　<kbd>0</kbd>回总图　<kbd>←</kbd><kbd>→</kbd>翻页　<kbd>S</kbd>Skill　<kbd>N</kbd>讲稿</div><button data-n="1" class="next">开始讲解'+arrow+'</button></footer>'}
+function introPage(){return '<main class="idcard"><div class="photo">'+art('<circle cx="245" cy="240" r="202" fill="#ffe5a1"/><clipPath id="face"><circle cx="245" cy="240" r="200"/></clipPath><g clip-path="url(#face)">'+group(-28,40,1.8,room)+'</g>'+group(375,45,1.7,star)+group(444,126,.8,star)+group(43,316,2,brand.slice(brand.indexOf(">")+1,-6)),'0 0 500 480')+'</div><div><div class="badge">老谢聊 AI　/　视频工作流</div><h1>点完发布就断线，<br>还要再点一次吗？</h1><h2>从一次可能的重复发布，讲到一条视频的全流程。</h2><p>老谢　·　企业软件架构师</p></div></main><footer><div></div><button data-n="0" class="next">看流程总图 '+arrow+'</button></footer>'}
+function fullLabel(){const on=!!document.fullscreenElement||document.body.classList.contains('stage');$('#full').innerHTML=icon(on?'<path d="M5 14H14V5M26 5V14H35M5 26H14V35M26 35V26H35"/>':'<path d="M14 5H5V14M26 5H35V14M5 26V35H14M35 26V35H26"/>')+(on?'退出演示':'演示')}
+async function fullscreen(){if(document.body.classList.contains('stage')||document.fullscreenElement){document.body.classList.remove('stage');if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});fullLabel();return}document.body.classList.add('stage');document.activeElement?.blur();fullLabel();try{await document.documentElement.requestFullscreen()}catch{}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('stage');fullLabel()});
+const diagrams=[];
+const steps=[['采集拆解','找到值得学的剪法','#ffebac','#df931e'],['选题分工','定观众、指标和分工','#ffdfd1','#e36b44'],['剪辑制作','原声片和原创故事','#d9ecff','#4187c0'],['交付发布','认准版本，逐站查证','#e2e3ff','#8271c4'],['数据复盘','用数据改下一条','#ccf2e5','#078471']];
+const styleFor=j=>'--t:'+steps[j][2]+';--mark:'+steps[j][3];
+const teal='#00685e',dim='#465d66',red='#a34326',lilac='#d5c6fa';
+const L=(x,y,s,t,b=680,c=ink)=>label(x,y,s,t,b,c,'start');
+const R=(x,y,s,t,b=680,c=ink)=>label(x,y,s,t,b,c,'end');
+function box(x,y,w,h,fill=paper,r=16,stroke=ink,sw=3){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
+const line=(d,c=ink,b=3)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+b+'"/>';
+const dot=(x,y,r=8,c=ink,b=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke-width="'+b+'"/>';
+const node=(x,y,w,h,t,f=paper,s=26,c=ink)=>box(x,y,w,h,f,15)+label(x+w/2,y+h/2+s*.35,s,t,710,c);
+const tick=(x,y,k=1)=>group(x,y,k,dot(0,0,14,jade)+line('M-6 -1L-1 5L7 -5','white',3.2));
+const board=box(40,22,132,145,paper,14,ink,5)+box(76,11,61,27,'#ff885e',8,ink,5)+[65,100,135].map(y=>tick(68,y,.93)+line('M95 '+y+'h52',ink,5)).join('')+group(154,55,.88,star);
+const covers=[pictures[0],board,pictures[1],pictures[2],pictures[3]];
+function shot(i,x,y,w,h){
+ if(i<3){return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 300 206" preserveAspectRatio="xMidYMid slice">'+(i===2?street:room)+'</svg>'+box(x,y,w,h,'none',2)}
+ const door=box(42,46,130,216,'#e79963',6)+box(58,64,97,88,'#fff6d1',7)+dot(145,180,8,sun)+group(16,191,1,'<g transform="rotate(-12 72 40)">'+box(12,8,119,65,paper,6)+line('M26 25h69M26 39h49M26 53h78')+'</g>');
+ const pot='<path d="M157 81Q219 60 192 139L162 158" fill="none" stroke-width="10"/><path d="M96 104L36 145L39 160L92 147Q94 202 155 181Q200 159 166 88Z" fill="#52b8aa"/>'+line('M95 104L166 88',ink,7)+dot(126,87,8,jade)+line('M39 160Q39 190 39 234','#cd6d2d',5)+'<path d="M15 226H97Q86 276 55 276Q23 276 15 226" fill="white"/>';
+ const bow='<path d="M82 167Q62 192 47 231Q34 282 97 282Q171 281 139 220Q119 187 110 167Z" fill="#bf662e"/>'+line('M96 235V50l-15 -9M104 235V50l13 -9',ink,6)+line('M23 123L190 79',jade,9)+line('M25 137L192 93',ink,3);
+ return group(x,y,1,box(0,0,w,h,['#ffdf9a','#ace4cf','#c0dfff'][i-3],4)+[door,pot,bow][i-3]+label(108,304,20,['回家','倒茶','起音'][i-3]));
+}
+const down=(x,y)=>line('M'+x+' '+y+'v28m-9 -9l9 9l9 -9',ink,3.5);
+const rail=(x,y,l)=>line('M'+x+' '+y+'h'+l+'m-10 -10l10 10l-10 10',ink,3.5);
+const nums=(n,x,y,c=sun)=>dot(x,y,19,c,2.3)+label(x,y+8,23,n,800);
+function sheet(x,y,w,h){return box(x,y,w,h,paper,19)+line('M'+x+' '+(y+46)+'h'+w)+[rose,sun,mint].map((f,i)=>dot(x+28+i*24,y+23,6,f)).join('')}
+const scenes={
+daily(){
+return big(L(42,54,29,'同一天，三件事并行')+R(744,54,21,'日更安排  /  北京时间',600,dim)+
+[ ['10:00','采集','对标新作','自家四站读数'],['10:30','排片','核昨天回执','查七天库存'],['按档','发布','已批版本','各站回执'] ].map(([a,b,c,d],i)=>{
+let y=89+i*92;
+return (i<2?line('M198 '+(y+36)+'v92',ink,4):'')+R(157,y+47,31,a,790)+dot(198,y+36,12,[sun,rose,mint][i],3)+node(234,y,514,72,'',paper,25)+L(258,y+46,27,b,780,teal)+L(370,y+46,25,c)+L(551,y+46,25,d);
+}).join('')+box(43,374,706,50,ink,14)+label(396,408,24,'周三、周六 20:00　集中选题、复盘和改稿',670,paper));
+},
+learn:example,
+pick(){
+return big(L(39,57,27,'12 月 28 日  /  8 个对标主页')+R(746,57,22,'当批记录',600,dim)+
+[['806','上次完整清单'],['812','本次清单'],['6','首次看见'],['3','进入研究']].map(([a,b],i)=>{let x=39+i*187;return box(x,89,150,136,i===3?mint:paper,20)+label(x+75,158,53,a,820)+label(x+75,201,21,b,650)+(i<3?rail(x+153,156,28):'')}).join('')+
+box(40,259,710,155,paper,20)+line('M62 336H727','#d6d7ca',2)+
+[['295 赞','全量观察','留下查重',teal],['1,314 赞','只看超过 5,000 赞','跳过',red]].map(([a,b,c,f],i)=>L(70,309+i*77,31,a,800)+L(280,307+i*77,25,b)+R(713,308+i*77,26,c,780,f)).join(''));
+},
+unpack(){
+return big(sheet(36,29,718,390)+L(134,61,21,'拆片工作台　/　时间线示意',630,dim)+
+group(69,110,.64,frame(0,0,room))+group(272,110,.64,frame(0,0,street))+group(475,110,.64,frame(0,0,street))+
+box(678,110,42,132,ink,5)+[122,150,178,206].map(y=>box(689,y,20,12,paper,2,'none')).join('')+
+line('M70 280H720','#a1bcb4',2)+Array.from({length:83},(_,i)=>{let a=5+16*Math.abs(Math.cos(i*.23)*Math.sin(i*.53));return line('M'+(73+i*7.8)+' '+(280-a)+'v'+(a*2),teal,4)}).join('')+
+[node(69,327,185,58,'抽帧看动作','#ffe5a1',23),node(266,327,188,58,'听原声转写','#c8f1e5',23),node(466,327,253,58,'OCR 对照画面字幕','#d9ecff',23)].join('')+
+line('M267 102V309','#ca5029',5)+'<path d="M254 94H280V106L267 118L254 106Z" fill="#e4663b" stroke="none"/>');
+},
+team(){
+return big(label(395,54,29,'Codex Team Runtime  管任务和交接',760)+
+node(32,104,164,88,'我定方向',paper,26)+rail(205,148,47)+node(261,104,267,88,'Manager 拆任务',sun,27)+rail(538,148,47)+node(594,104,164,88,'Worker',paper,26)+
+line('M676 193V224Q676 241 658 241H398V198M388 208L398 198L408 208')+R(750,275,22,'交回原件，由经理独立验收',650,teal)+
+line('M114 193V295M104 285L114 295L124 285M303 193V295M293 285L303 295L313 285')+
+box(33,305,725,108,ink,18)+L(63,351,31,'作品系统',765,paper)+L(63,388,21,'作品库与本机记录',620,'#bfe4dc')+line('M263 326V392','#87a8ae',2)+
+['成片版本','本人批准','平台回执'].map((s,i)=>label(362+i*147,371,25,s,710,paper)).join(''));
+},
+five(){
+return big(box(36,28,716,394,paper,20)+[ ['讲给谁听','最近被一句评价刺到的人'],['为什么停下','真诚和幼稚，说的竟是同一个人'],['能带走什么','把发生的事和别人的判断分开'],['为什么收藏','下次被否定时，想回来再听一次'],['愿意转给谁','刚被人说「太幼稚」的朋友'] ].map(([a,b],i)=>{let y=73+i*76;return nums(i+1,78,y,i===3?mint:'#ffdeca')+L(114,y+9,25,a,780)+L(302,y+9,24,b,570,i===3?teal:ink)+(i===4?'':line('M64 '+(y+38)+'h660','#e2dbce',2))}).join(''));
+},
+reuse(){
+return big(group(65,39,.69,board)+L(241,82,31,'Skill  记录可复用的动作',780)+L(241,126,25,'查原片、对嘴型、核连续原声',560,dim)+
+line('M58 168H730','#d2a594',2)+group(74,200,.7,camera)+group(136,214,.46,star)+L(241,216,31,'任务单  写清本条怎么做',780)+L(241,260,25,'用哪段原声，在哪一秒切到街头',560,dim)+
+line('M58 302H730','#d2a594',2)+group(70,329,.55,graph)+L(241,350,31,'交付记录  留下实际结果',780)+L(241,394,25,'切点、文件指纹、谁确认了哪一版',560,dim));
+},
+routes(){
+return big([['原声片','找讲者同期画面','原声接实景','核对语境和嘴型'],['原创故事','写稿、画分镜','配音和生成镜头','核对动作与人物']].map((a,i)=>{let x=39+i*371;return box(x,30,340,321,paper,22)+box(x+16,46,308,57,i?'#ffddca':'#adecda',13,'none')+label(x+170,85,29,a[0],760)+a.slice(1).map((t,j)=>label(x+170,152+80*j,26,t,625)+(j===2?'':down(x+170,166+80*j))).join('')}).join('')+
+line('M209 352V384H580V352')+node(251,363,288,65,'主剪合片与复核',sun,26));
+},
+sound(){
+return big(L(28,51,25,'示意  /  4.62 秒')+L(416,51,25,'示意  /  6.35 秒')+shot(1,29,76,343,193)+shot(2,417,76,343,193)+
+rail(379,174,31)+box(29,294,731,50,'#9de2cb',11,ink,2.5)+label(395,328,25,'同一段连续原声',730)+box(29,354,731,41,'#ffdf92',10,ink,2.5)+label(395,383,23,'配乐从第 0 秒开始',670)+
+line('M395 77V291','#a3402b',4)+label(395,433,23,'5.60 秒换画面，保留说话声',760,teal));
+},
+tea(){
+return big(['进门问票','壶嘴对准杯口','父亲抬弓'].map((s,i)=>{let x=49+i*238;return shot(i+3,x,25,216,384)+box(x+7,354,202,46,ink,10,'none')+label(x+108,386,23,s,720,paper)}).join('')+line('M283 14H505V422H283Z','#c95324',4));
+},
+mix(){
+return big(['独立收音','人声和配乐','新成片'].map((a,i)=>{let y=28+i*112;return node(32,y,182,85,a,paper,25)+rail(224,y+42,34)+node(269,y,217,85,['音频同步','自动混音','自动质检'][i],i===2?sun:'#a7e7d1',28)+rail(496,y+42,34)+node(540,y,217,85,['试听同步副本','试听混音副本','看异常时码'][i],paper,24)}).join('')+
+box(32,370,725,53,ink,13)+label(395,405,24,'主剪核听后选用，保留原来的音轨和成片',660,paper));
+},
+pack(){
+return big(L(44,56,30,'一版成片的 8 件交付物',770)+['视频','横版封面','竖版封面','字幕','发布文案','内部交付说明','制作检查','文件指纹表'].map((s,i)=>{let x=41+(i%2)*360,y=81+Math.floor(i/2)*66;return box(x,y,344,55,i<6?paper:'#f0edff',13,ink,2.3)+tick(x+32,y+28,.84)+L(x+60,y+37,25,s,680)+R(x+323,y+36,20,i<6?'回读':'核验',630,i<6?teal:dim)}).join('')+line('M44 353H745','#979bb5',2)+label(395,404,27,'最后写清单　→　自动收录　→　回读再查重',750));
+},
+locked(){
+return big(shot(0,39,42,308,173)+box(384,42,363,174,paper,18)+L(414,88,24,'《允许别人不喜欢你》',760)+L(414,137,25,'第一步　本人通过',660,teal)+L(414,181,25,'第二步　午档发布',660,teal)+
+line('M64 285H725',ink,3)+['交付','收录','批准','排片','实发核验'].map((s,i)=>{let x=84+i*155;return dot(x,285,21,paper,2)+tick(x,285,1.08)+label(x,343,24,s,720)}).join('')+
+box(42,371,703,55,ink,13)+label(395,408,24,'五处核对同一份视频文件的 SHA-256 指纹',690,paper));
+},
+publish(){
+return big(group(28,141,1.16,plane)+L(57,359,26,'一个午档',760)+line('M250 222H318M318 72V375')+['抖音','快手','小红书','视频号'].map((s,i)=>{let y=72+101*i;return rail(318,y,46)+box(379,y-39,378,78,i===3?'#fff2c6':paper,15)+L(403,y+9,26,s,760)+R(730,y+8,23,i===3?'Gemini':'固定发布 Worker',700,i===3?red:teal)}).join(''));
+},
+receipt(n=0){
+return big(L(41,56,28,'状态核验  /  演示')+R(745,55,22,'示例时间',610,dim)+line('M124 133H666','#7c779a',4)+[ ['提交后','提示成功','列表 10 条'],['约 10 秒后','列表 11 条','新片在审核'],['约 74 秒后','详情正常','取得作品号'] ].map(([t,a,b],i)=>{let x=126+269*i;return dot(x,133,17,i<=n?jade:'#f7f7fa',3)+label(x,105,22,i<=n?t:'待查',690,i<=n?ink:dim)+box(x-108,177,216,129,i<=n?paper:'#eeefff',17,i<=n?ink:'#b6bad3',2.6)+label(x,229,27,i<=n?a:'？',770,i<=n?ink:dim)+label(x,275,24,i<=n?b:'',630,i<=n?teal:dim)}).join(''));
+},
+stats(){
+return big(L(34,57,29,'《允许别人不喜欢你》')+R(753,56,21,'示意数据 · 次晨',670,dim)+
+box(29,84,732,306,paper,18)+['平台','播放量','点赞','收藏','分享','涨粉'].map((s,i)=>label([116,271,391,494,597,698][i],128,23,s,680,dim)).join('')+
+[['抖音',250,6,2,1,0],['快手',80,2,1,0,0],['小红书',800,56,24,5,3],['视频号','—','—','—','—','—']].map((a,i)=>{let y=188+i*58;return line('M51 '+(y-38)+'H738','#dfded4',1.8)+a.map((s,j)=>label([116,271,391,494,597,698][j],y,j?28:26,s,735,i===2?teal:i===3?dim:ink)).join('')}).join('')+
+label(395,427,21,'小红书用观看数　 /　 涨粉按单条作品统计　 /　 — 表示缺数据',590,dim));
+},
+save(n=0){
+const a=[['样本 A',1200,7],['样本 B',500,3],['样本 C · 主案例',250,2-n]];
+return big(L(35,54,26,'教学样本  /  千次播放收藏数')+R(750,54,23,n?'假设少 1 次':'示例读数',740,n?red:teal)+
+a.map(([s,v,k],i)=>{let y=102+i*89,q=1000*k/v;return L(39,y,23,s,i===2?780:600)+R(741,y,23,k+' ÷ '+v.toLocaleString('en-US')+' × 1,000',590,dim)+box(40,y+14,588,27,'#f7fffc',10,'none')+box(40,y+14,q*58.8,27,i===2?(n?rose:jade):'#71b4a3',10,'none')+R(748,y+40,32,q.toFixed(2),810,i===2?(n?red:teal):ink)}).join(''));
+},
+timing(){
+return big(shot(1,30,42,312,176)+shot(2,450,42,312,176)+label(187,261,25,'「真诚」',740)+label(605,261,25,'「幼稚」',740)+line('M56 323H734',ink,4)+
+[[71,'0 秒'],[475,'4.17 秒'],[623,'5.70 秒']].map(([x,s])=>dot(x,323,8,paper,3)+label(x,372,23,s,710)).join('')+line('M455 292V337L330 386','#af4425',4)+dot(455,323,7,rose)+box(83,386,376,46,paper,11,ink,2.5)+label(271,417,22,'示例均值 3.90 秒',720,red));
+},
+rsi(){
+return big(node(42,36,306,113,'①  经理写下预测',paper,27)+rail(363,93,62)+node(441,36,305,113,'②  联络员找反例',paper,27)+down(594,158)+node(441,197,305,113,'③  Worker 复算',paper,27)+line('M425 253H364L375 242M364 253L375 264',ink,4)+node(42,197,306,113,'④  经理做取舍',sun,27)+line('M194 195V151M184 161L194 151L204 161',ink,3.5)+line('M194 311V348M184 338L194 348L204 338')+node(43,357,704,64,'RSI 看板　/　原目标、实测、差距、去留',ink,25,paper));
+},
+trace(){
+return big(group(44,109,1.24,pictures[4])+['平台作品号','实发文件和批准记录','剪辑时间线和原素材','当初想验证的问题'].map((s,i)=>node(336,24+107*i,410,78,s,i===3?sun:paper,26)+(i<3?down(541,102+107*i):'')).join(''));
+}
+};
+
+const pages=[null];
+function add(c,k,g,keys,title,h1,p1,h2,p2,end,note,src){pages.push({c,k,g,keys:keys.split(' '),title,h1,p1,h2,p2,end,note,src})}
+add(1,'daily',0,'ego-browser video-analysis manager-session','中午发的片子，是上午十点才选的吗？',
+'两个采集岗同时开工','一个看对标账号发了什么新作品，另一个查自家四站的播放和互动。两份记录分开存。',
+'经理从已审库存里排片','工作日 12 点、18 点，周末 10 点、13 点、18 点。周末早档提前一天排好。',
+'这条片 首批通过，30 日才轮到午档。',
+'先把“每天发片”和“每天做片”拆开。中午要发的《允许别人不喜欢你》，我在四天前就看过了。上午采到的新东西，可以给下一批用。|按这个节奏，一周是 16 个作品档，至少每天一条大麦哥。一个档可以发四个平台。缺了已批版本，就把缺口留给经理处理。','日更与批次执行约定、七天排片表和 首批审批确认记录。');
+add(1,'learn',1,'video-analysis ego-browser','我让 AI 学这条视频，具体学哪一秒？',
+'先说清我喜欢哪一下','我喜欢《电影感扫街》第 247 集的转场。人还在说话，画面已经从书房切到了街上。',
+'再看同一作者的普通作品','如果六条片都这样开场，只有一条特别火，就要再查话题、动作和音乐有什么不同。',
+'把喜欢的感觉，拆成下一条能试的剪法。',
+'拿一条街拍样片来说。我让团队分别标出原声、换画面、快门声和音乐重拍的位置。画面里的两个人是示意。|要换一批参考账号，可以从观众会问的问题搜起，再看同一作者相近时间的同类作品。公开互动能帮我们选样，别人的完播和涨粉还得留空。','指定街拍样片与跨作者选样记录。图中波形仅示意声音延续。');
+add(1,'pick',1,'ego-browser video-analysis','为什么留下 295 赞的，却跳过 1,314 赞的？',
+'先按账号确定观察范围','八个主页中，三个只看超过五千赞的，一个只看超过三千赞的，另外四个按公开范围看。',
+'对比作品号，回查旧作','和上次完整清单比较，找出新见的作品号。以前没过线的作品，也可能今天才达标。',
+'295 赞那条属于全量观察，还要查是否重复。',
+'这是独立的一批采集。两家跟踪新增公开作品，两家观察全部公开作品。那条 1,314 赞的作品所在账号，门槛是超过 5,000 赞。|六个作品号是这一轮第一次看见，其中三个进入研究。不能据此说当天只发布了六条，也不能说主案例来自这批采集。','2026 年 12 月 28 日参考账号日研，12 月 30 日续完分析。');
+add(1,'unpack',1,'video-analysis ego-browser','一段视频，怎样变成能查回去的参考资料？',
+'先查重复，再拆画面和声音','作品号用来找同一条发布，文件指纹用来找相同文件。标题相同或文件重新编码过，就回看原片。',
+'用时间码把三个线索对齐','FFmpeg 抽帧取音，faster-whisper 转写原声，OCR 读画面字幕。冲突处回听，校对稿另存。',
+'经理核过版本，运营才把它放进参考库。',
+'想知道一个转场为什么舒服，我得能跳回那一秒看动作、听声音。AI 把开场、反转和收尾标在时间线上，保留原文件以及独立校对稿。|参考库里查得到一段视频，只说明研究过。下一步还要决定，我们有没有自己的题和可用的素材。','参考账号采集规范、分析原件与校对记录。');
+add(2,'team',4,'manager-session agy','一条视频，谁来做，谁来验收？',
+'我定方向，经理分配任务','经理写清用什么材料、谁来做、怎么验收。Worker 交回成片和依据，经理自己复核。',
+'换人接手，也查得到进度','团队系统管分工。作品系统和本机记录保存视频版本、我的决定和各站发布结果。',
+'要返工，就带着版本和时码找原负责人。',
+'比如我说“第三条换成中国人”，连看页第三个和编号 03 可能是两条片。经理得先定位到厨房洗碗那一版，才能交给原剪辑。|团队靠任务记录接续。执行者的自检、经理验收和我的发布决定，对应三件不同的事。','团队任务交接规范、作品系统成片记录与厨房版返剪确认。');
+add(2,'five',2,'agy manager-session','“真诚”和“幼稚”，为什么值得剪成一条？',
+'经理和 Gemini 各答五问','选段来自《麦克疯》第 30 期。两边先分别判断观众为什么愿意看，再把分歧拿出来讨论。',
+'挑一个最想验证的动作','如果这句话真能帮人消化一次负面评价，观众也许会收藏，等下次难受时再听。',
+'这条主看抖音每千次播放带来的收藏。',
+'我先问，看到这条的人正卡在哪儿？当一个人被说幼稚，他也许只需要有人提醒他，同一件事，在别人眼里还可以是真诚。|有了这个判断，我们就能提前写下要看哪个数字。发出来以后，即使别的平台涨粉更漂亮，也回来看原先那个问题。','视频团队选题五问、原声批次的选题依据和预设复看指标。');
+add(2,'reuse',4,'manager-session video-analysis agy','明天换一段原声，哪些经验还能用？',
+'把反复要做的检查写进 Skill','比如怎么确认说话人、去哪里找原片、怎样判断剪掉前半句会不会改变立场。',
+'把这一条的决定写进任务单','用哪一期、在哪儿切、想试哪种开头，都跟着这条片走。交片时再记录实际用了哪一版。',
+'下一条可以复用检查方法，切点得重新选。',
+'我不会要求下一条也在 5.60 秒切。那是这段话的停顿和画面决定的。能带走的是怎么找这一下，怎么核原话，出了问题怎么定位。|点右上角 Skill，可以看到哪些是流程方法，哪些是在下面干活的程序。不同片子按需选用。','团队剪辑规则、正式工单与成片交付规范。');
+add(3,'routes',3,'video-analysis agy qwen-voice h3-prompt-writing h3-dispatch','剪现成原声和写原创故事，制作差在哪？',
+'讲者已经把话说清楚了','先核完整语境、说话人和立场。主剪写选段说明、镜头与字幕，保留讲者自己的话。',
+'原创故事先把人物和动作写清','文稿岗起草，Gemini 参与改稿。确认后再分镜、配音、找素材，缺镜头时才安排生成。',
+'两条制作路线，最后都由主剪合成和复核。',
+'大麦哥这条有讲者画面，也有可用的街景，所以没调视频生成。下面我再拿一条父女故事作对照，讲清本地配音和生成镜头在哪里用。|两条线都由主剪做最后组合。字幕、配乐、转场音和封面要和这一版成片对得上。','原声批次 09 及原创故事《爸来我家住，为什么每回都赶在周三走？》制作记录。');
+add(3,'sound',2,'video-analysis','第 5.60 秒切到上海街头，声音怎么接？',
+'先让观众看见本人说话','最初开头像一张照片。返剪找回 Michael 讲同一句话的动态画面，对嘴型、停顿和第一帧。',
+'把画面和声音分开处理','原话连续往下讲，镜头从本人切到街头。另一次返剪把配乐从约 3.29 秒提前到片头。',
+'换画面可以制造反差，说话人的立场不能变。',
+'先看左边 4.62 秒，再看右边 6.35 秒。同一个人被说真诚，也被说幼稚。这里用插图示意切点两侧，原片保留了声音的连续性。|大麦哥固定横屏本人同期起句，后面轮换自然风光、人物演绎、影视片段、风光加人物、生活细节。选镜前后都查近期用过的素材。','《允许别人不喜欢你》音乐前置版。开场取自 Michael 本人视频，街景取自 LOVE SHANGHAI，公开版仅展示插图。');
+add(3,'tea',3,'qwen-voice h3-prompt-writing h3-dispatch','41 秒，茶壶拿反了，要重做多少画面？',
+'返工只改倒茶这个动作','《爸来我家住》里，女儿要握住右侧壶把，让茶从左侧壶嘴流进杯子。第三版补了一个镜头。',
+'替换后，检查没动的部分','全片 1,613 帧，改动 118 帧。逐帧对比确认其余 1,495 帧一致，音频包和时间戳也一致。',
+'返工时，连“哪里没改”都可以验出来。',
+'原创片用本地 Qwen3-TTS 合成旁白。Mac 负责主要镜头，第二台设备 辅助车窗和谱架等画面。任务完成后还得取回文件，解码确认。|第二版避开倒水动作，问题还在。第三版把动作补全。重点看中间的示意图，再看后面抬弓有没有接回原来的位置。','《爸来我家住，为什么每回都赶在周三走？》v3-pour。替换范围为第 917 至 1034 帧，每秒 24 帧。');
+add(3,'mix',5,'ffmpeg-skill','FFmpeg 这次接进来哪三项？',
+'分开录音才做同步，有干声才混音','现场参考声和独录音轨先对齐。纯人声加本片确认的配乐，输出副本试听。已有终混直接沿用。',
+'新成片再做自动质检','渲染成功、文件有变化才检查。黑帧、静音等异常给出时码，由主剪回看片段并复听。',
+'三项单独接入，已排好的片子保持原版。',
+'这是 1 月 1 日接入的新辅助流程。FFmpeg Skill 单独试用后，我们把适合自己的三项放进 edit-assist。上面两条历史成片不能算作接入后的案例。|同步和混音要满足各自的输入条件。质检报了静音，可能是断音，也可能是故意留白，最终由主剪听。','edit-assist 新版本合片辅助说明、2027 年 1 月 1 日接入验收。');
+
+add(4,'pack',0,'manager-session creator-publish-ops','一个 MP4 做完，为什么还要交另外七件？',
+'公开文案和内部说明分开','观众看到标题和简介。团队打开这版时，还能看到爆点、受众、价值、互动理由和复看指标。',
+'清单最后写，系统再收录','八件齐备后写完成清单。作品系统自动登记，回读前六项，再扫描一次查重。',
+'试剪不入库。正式收录后，另查发布授权。',
+'横封和竖封给不同展示位置用。最后两件记录做过哪些检查、文件到底是哪一份。清单最后一次性写入，避免系统扫到一半的交付包。|选题时回答五问，交付时补全内部六问，写清本版看点落在几秒。内部说明只供团队核对。','成片交付与后台收录流程、八件交付包和自动收录回执。');
+add(4,'locked',2,'manager-session creator-publish-ops','同一个标题改了几版，怎样认准我通过的那版？',
+'用文件指纹认版','同名视频可能有静态开头、动态开头、配乐前置版。文件内容一变，指纹就会变。',
+'把批准记录和排片对起来','这版已按批通过。经理排进午档后，发布岗还要核对手里的文件和批准版是否一致。',
+'同名旧版不能顶替，换版后要重核批准范围。',
+'我从四站发布记录往回查，能对到首批通过的文件。这里核的是提交的源文件，平台转码后的在线播放文件可能已经不同。|一份 SHA-256 只能回答这两个文件的字节是否一致。哪一站可以发、什么时候发，要看另一份批准和排片记录。','首批审批、示例午档、交付清单和发布验收记录。');
+add(4,'publish',0,'creator-publish-ops ego-browser','同一条片发四站，谁负责，谁验收？',
+'每个站都先查一次','核账号、批准版和历史记录，再查草稿、预约、审核中和已发布列表。先记下准备提交的版本。',
+'按站提交，经理逐站查结果','固定发布岗用 Ego 操作三站。视频号由 Gemini 在登录有效时执行。遇到登录页交回给我。',
+'一个站卡住，其他站照常。每站单独留回执。',
+'每个平台分别核实目标账号，微信登录由本人完成。交回已登录的页面后，先核账号，再查草稿和发布历史。|能在管理页看到作品，仍要看详情状态。没有从访客端确认时就写明检查范围。','分站验收示例。');
+add(4,'receipt',6,'creator-publish-ops ego-browser','提示“发布成功”，列表里却没有，还点吗？',
+'先查上一次提交到哪了','假设提交后，弹窗提示成功，列表里仍是 10 条，找不到新片。',
+'拿到作品号，才方便往后追','先在列表核标题、时长和时间，再开详情看状态。结果没查清时，保留原记录，暂停重提。',
+'按空格或点图中按钮回放。全程只提交一次。',
+'断线后先查原提交。这里模拟列表延迟，跟选题案例分开看。|提示成功后，先看到列表更新和审核中，再到详情确认状态。时间仅用于演示，不代表平台的固定等待时间。','离线回放，不连接平台。');
+add(5,'stats',2,'ego-browser manager-session','同一条片，抖音 250 次播放，小红书 800 次观看',
+'先确认是同一版，再分站看','示例中抖音有 2 次收藏，小红书有 24 次收藏和 3 个新增关注。平台和观众不同，单条还解释不了差距。',
+'视频号缺读数，表格就留空','管理列表能看到作品，但次晨采数遇到登录页。当时没取到读数，不能填成 0。',
+'这是次晨累计快照。原定问题还得回抖音看。',
+'假设前一天发的是同一份文件，第二天采到三个站不同时间的累计值。投放与自然流量也没有拆开。|这里只挑出一条跟着看。有发布回执，仍然可能拿不到作品指标。','示例数字便于演算，未按精确 24 或 48 小时截取。');
+add(5,'save',2,'manager-session','少一次收藏，第一名会掉到哪儿？',
+'同一个抖音账号，挑三个午档','取发布后约 22 小时的首次晨采。用收藏数除以播放量，再乘一千，就能对比收藏率。',
+'两次收藏支撑着这个第一','《允许别人不喜欢你》有 250 次播放、2 次收藏。试着减掉一次收藏，看看排名怎么变。',
+'样本小，先保留这个线索，暂不批量照着剪。',
+'第三条用两次收藏算是 8.00，另外两条分别是 5.83 和 6.00。如果只有一次，就只剩 4.00，从第一掉到第三。点一下恢复，原始数没变。|实际工作里还要看总播放、观看时长和新增关注。找同龄对照能少一些偏差，但仍然不能凭这三条断言题材好坏。','同一抖音账号的三条午档原声片，首晨约 20 至 23 小时。');
+add(5,'timing',2,'video-analysis','平均只看 3.90 秒，能断定观众没等到转折吗？',
+'先看分歧在哪一秒出现','4.17 秒出现“真诚”，5.70 秒才出现“幼稚”。只看平均值，无法确定观众何时划走。',
+'下一条，把两种选择放在开头','《两个人吵架，要当天解决吗》里，一个想今天说清，另一个想缓两天。',
+'下一条试试，开场能不能留人还待验证。',
+'我会把这个问题写在下一条的选题记录里。用同账号、同平台和可比时长的原声片做对照，先看有没有发布满 24 小时的前三秒留存。|拿不到对应窗口，就保留缺口。两秒跳出、五秒完播、平均观看各有口径，都不能替这条曲线回答问题。','《允许别人不喜欢你》字幕与首晨读数。效果待验证。');
+add(5,'rsi',0,'manager-session','RSI 复盘，怎样真的改到下一条？',
+'开剪前写下会改变判断的条件','同账号、同平台、相近时长，先定对照片、基线和目标。试着只把冲突提前，其他条件尽量不动。',
+'发布后按原问题查结果','主看满 24 小时的前三秒留存，兼看千播新增关注。缺同时段读数就待核，早期读数单列。',
+'看板记下证据、代价和去留，下次换片再验。',
+'这页讲下一次开场验证。上一条预设的是抖音千播收藏，仍然按那个目标复盘。新问题另写清楚，避免看到好看的数字才换目标。|联络员跟进同一作品、版本和观察时间，找反例。必要时由 Worker 复算，经理核原件并决定继续、放弃还是待核，再从看板读回。','视频团队 RSI 目标与成效复查流程。此页展示下一轮设计，尚无可报告的流量提升。');
+add(5,'trace',0,'manager-session creator-publish-ops','隔几天换个人接手，能查回当初为什么这么剪吗？',
+'从作品号一路查回原片','哪一站发了哪一版、我通过的是哪一份、为什么在 5.60 秒切镜头，都能回到对应记录。',
+'再把没回答的问题交给下一条','这次知道了两次收藏撑不起稳定排名。下一次要看，让观众早点听见分歧，能不能多留几秒。',
+'换个人，也知道做到哪儿、接下来该查什么。',
+'如果现在连接断了，接手的人先看上次的提交记录，再查同一条作品。要是来接手下一个选题，他也看得见上一轮为什么没决定批量做。|我把这两件事放在一起讲，是因为日更和改进都得靠记录接力。按 0 回总图，按 S 查每一步用到的 Skill。','主案例从交付、确认、发布到次晨回读的关联记录，讲解口径截至 2027 年 1 月 1 日。');
+const first=c=>pages.findIndex(p=>p?.c===c);
+const brief={c:0,keys:['manager-session','ego-browser','video-analysis','agy','creator-publish-ops'],title:'AI 视频自动化 · 专业版',g:0,note:'公开版用示意图和教学数据拆解这套流程。先看组织分工和日常节奏，再跟着《允许别人不喜欢你》看选段、剪辑、批准、发布和复盘。|我会穿插两件事。原创片倒茶镜头返工，和发布后列表延迟的演示。三条记录分开，方便大家看清每个做法用在了哪里。',src:'老谢聊 AI · 视频自动化第一讲。依据普通版、视频自动化图解、视频团队实际流程和团队制作规范整理。'};
+const lead={...brief,title:'点完发布就断线，还要再点一次吗？',note:'假设你让 AI 发一条视频，它刚点完发布，网页转了一圈，连接就断了。换一个会话接手，第一步干什么？|再点一次，可能发重了。默认成功，也可能今天根本没发。我拿自己的视频团队讲一讲，一部作品走过哪些环节，才能让下一位接着查、接着做。'};
+
+const skills=[
+['manager-session','团队协作','把目标、负责人、交付件和验收条件写进任务。接手先查旧单，经理独立核验。',5],
+['ego-browser','浏览器操作','在指定浏览器环境核账号、读页面、导出数据和查回执。发布操作另看授权。',3],
+['video-analysis','拆片分析','把开场、转场、原声与字幕定位到时间线，留下样片来源、证据和可复用的剪法。',4],
+['agy','文稿联审','通过本机命令行让 Gemini 参与起草、质询和改稿。网页发布由另一条操作路径执行。',6],
+['qwen-voice','旁白配音','原创稿按句输出配音，核多音字、语速和接缝。已有讲者的原声片保留原话。',10],
+['h3-prompt-writing','设计生成镜头','把人物、动作方向、镜头运动和结束姿态写清楚，给下一镜留下可衔接的动作。',10],
+['h3-dispatch','生成与取片','视频项目内使用。选 Mac 或第二台设备，按镜头核任务状态，取回 MP4 再验。',10],
+['ffmpeg-skill','独立试验','隔离试用后，团队通过 edit-assist 单独接入同步、混音和自动质检。默认保留原音。',11],
+['creator-publish-ops','发布与查证','核版本、账号、文案与重复风险。逐站核作品号和状态，依团队分工处理异常。',14],
+['book-shortvideo-script','读书视频','把章节原文改成适合口播的短稿，供后续策划和分镜。',8],
+['seedance-book-storyboard','读书分镜','规划镜头和动作衔接。使用分镜方法不代表实际调用了生成服务。',8],
+['series-dialogue-video','双人系列','固定角色与音色，组织对话、字幕、图解与局部返工。',8],
+['daodejing-story-edit','故事旁白','《道德经》系列沿用师徒关系和故事动作，按段切换对白与旁白。',8],
+['shanshui-aphorism-video','山水短句','静心短句用山水、旁白和停顿安排节奏。',8],
+['artifact-template-book-page-photo','书页画面','按供文排真实书页并核对逐字内容，给读书片提供插图。',8],
+['metal-video-fx','特效镜头','用 Metal 制作三维效果、运镜和镜头组合。',8],
+['digital-presenter','数字人口播','从获准人像和配音做数字人口播，再检查表情与口型。',8],
+['ai-teaching-video','教学视频','围绕讲解目标编排口播、实录和示范步骤。',8],
+['obs-window-recording','窗口录制','按选中的窗口录制演示过程，交给教学片剪辑。',8],
+['review-prompt','评审交接','把待核问题和原件整理成复审说明，实际复核由指定评审人完成。',5],
+['shared-md-handoff','跨机交接','按需读取共享目录中的进度和待办，接续时再核本地原件。',10],
+['writing-dna-skill','文风整理','需要统一系列口吻时，参考已确认的样稿。',6],
+['lieflat-less-ai-tone','口语润色','需要时改拗口表达，保留说话人的原意。',6],
+['agent-chat','讨论协作','用于团队讨论与点名，正式任务与发布授权按各自记录核对。',5],
+['orca-worker','可选协作','特定协作任务明确指定时使用。日常文稿联审和发布仍按原分工。',5]
+];
+const infra=[
+['Codex Team Runtime','任务与交接','管角色、任务、提交、验收与接续。一次提交的回执只说明该次动作到了哪一步。',5],
+['作品系统','作品后台','把成片、版本和发布记录对起来。批准、排片与发布各有记录。',12],
+['Gemini 与本地千问','模型与角色','Gemini 可参与联审和已登录的视频号网页操作。日采岗可用本地千问处理文字和核数。',6],
+['FFmpeg / OpenCV / Python','剪辑程序','解码、抽帧、画面处理、字幕与音频合成。单独的 Skill 与 FFmpeg 程序分开维护。',11],
+['faster-whisper / OCR','识别工具','分别辨认录音和画面文字。不一致的地方回到原音画核对。',4],
+['MLX / Qwen3-TTS / H3','本地制作','用本地运行环境合成旁白。缺画面时可由 H3 生成镜头。',10],
+['edit-assist','项目辅助程序','同源独录才同步，适合的分轨才混音。渲染成功且产生新成片后才质检。',11],
+['RSI 看板','复盘记录','按轮次记录目标、对照、改动、实测差距、用量覆盖、证据和去留。缺数保留待核。',19],
+['own-video-performance-review','草案','团队内部的复盘方法草稿。实际复查看团队规则、核对程序和看板，不计作已启用的 Skill。',19]
+];
+const tech=[
+'每天定时查新，按批制作，按档发布。节目里区分本人决策、任务触发后执行、定时运行和证据不足四种情况。',
+'两份日采分开记账。参考样片留给后续选题，自有账号的读数用于复盘。排片查本人已批版本和各站完成情况。',
+'分析把可见动作、声音和时间记下来。能否使用素材、是否值得立项，另由团队核定。',
+'先核账号身份和采集覆盖，再按作品号做差集。清单缺页时，保留最近一次完整清单作对照。',
+'视频分析按片定位。FFmpeg 拆出音轨和画面，语音识别与 OCR 分别提供证据，校对件另存。',
+'Runtime 对接任务，作品系统保留作品版本。每份回执都回答一个问题，执行完成、独立验收、本人批准要分别查。',
+'五问在派工前完成。Gemini 通过 AGY 参与讨论，经理作取舍。交片时用内部六问补充实际时码、目的和指标。',
+'Skill 写共用方法。具体输入、授权、版本、片段和负责人跟着任务走，实际结果跟着交付记录走。',
+'按素材选路线。“系列专用”一栏列出读书、山水、数字人和教学等项目，只有相应体裁才会选用。',
+'历史原声片用既有剪辑工具完成。ffmpeg-skill 另有后续试验，第 11 页说明哪些功能后来接入了新片流程。',
+'原创片使用旁白音色。H3 的镜头提示、算力安排、取回原件和实际视听分开核。茶壶局部返工只补一个镜头。',
+'新版本才用 edit-assist。隔离质检试验检出了 3.99 秒片中掉音和 0.88 秒短黑场。完整解码与人工复听依然保留。',
+'收录由项目的交付清单和扫描程序触发，前六件回读后再查重。内部说明包含爆点、互动理由、目标人群和平台、收获、继续看的理由、目的与复看指标。',
+'视频指纹标识同一份本机文件。提交前拿本人确认版核对，提交后另外记录平台作品号。',
+'固定 Worker 使用 Ego 核对三站。视频号由 Gemini 处理已登录网页，登录或验证由本人操作。',
+'先记录提交意图。列表与详情逐项核对，状态不清则停在原单。此页不连接任何发布接口。',
+'自有采集岗按账号和平台采数。发布回执与采数快照分开。无法取数的字段保留缺失状态。',
+'计算使用收藏数除以播放量再乘 1,000。交互只改假设值，教学样本不变。',
+'这里展示剪辑示意图和字幕时码。前三秒留存需要平台提供同一观察窗口的读数，平均值只能提供线索。',
+'复盘由联络员、执行者和经理分工，依据本队规则和看板。后续用同版实发数据核验。内部复盘 Skill 仍为草案。',
+'以作品号定位平台回执，由本机版号和指纹查批准记录，再到剪辑时间线、原件和选题五问。'
+];
+const credit='<p class="credit">画面为示意图。案例介绍了讲者原声、街头实拍与自制故事三种素材，公开包不含原片。</p>';
+function credits(n){return [9,10,13,18].includes(n)?credit:''}
+const codes=['本页相关','日常与制作','系列专用','协作备选','工具与系统','Skill 全景'];
+function listRows(items){return '<div class="catalog">'+items.map(([k,t,b,p])=>'<button class="entry" data-n="'+p+'"><span><strong>'+k+'</strong><i>'+t+'</i></span><span>'+b+'</span><em>第 '+p+' 页 '+arrow+'</em></button>').join('')+'</div>'}
+
+function atlas(){
+const rows=[
+['采集拆解','对标研究岗、日采岗','ego-browser','video-analysis','页面取数、记录观察时间','拆原声、镜头与转场','作品号清单','带时码的分析稿',0],
+['选题分工','经理、Gemini、本人','manager-session','agy','界定分工和验收条件','分别答五问，讨论选题','主平台和指标','任务单与定稿',1],
+['原创素材','配音与镜头 Worker','qwen-voice','h3-prompt-writing  /  h3-dispatch','本机合成旁白','写镜头、调度和取片','配音、镜头原件','有实拍可跳过生成',2],
+['剪辑质检','主剪、经理','video-analysis','ffmpeg-skill','回查原话与剪点','试验后单独接入三项辅助','成片与两版封面','质检报告、文件指纹',2],
+['交付发布','固定发布岗、Gemini','creator-publish-ops','ego-browser','核批准版、查重、验回执','固定岗操作三站','八件交付包','各平台作品号与状态',3],
+['数据复盘','联络员、经理、复核岗','ego-browser','manager-session','按作品核对观察时间','组织复核，决定去留','RSI 看板记录','下一条的改动与对照',4]
+];
+let buf=box(0,0,1600,900,'#fffcf4',0,'none')+group(48,37,1.46,brand.slice(brand.indexOf('>')+1,-6))+L(148,90,47,'视频自动化，哪一步用哪个 Skill？',820)+R(1544,82,25,'老谢聊 AI　 /　 专业版',700,teal)+
+box(45,130,1510,60,ink,15)+['环节','执行与复核','相关 Skill','负责的动作','留下的记录'].map((v,i)=>L([79,279,591,1040,1309][i],170,25,v,680,paper)).join('');
+rows.forEach(([t,r,s1,s2,d1,d2,e1,e2,c],i)=>{
+let y=202+i*95;
+buf+=box(47,y,1506,88,i%2?'#f2f3eb':'#fffefa',13,'#d9dfd8',1.5)+box(48,y,200,88,steps[c][2],13,'none')+
+L(62,y+54,25,(c===2?(i===2?'03a':'03b'):'0'+(c+1))+'  '+t,790)+L(279,y+53,24,r,640)+
+line('M563 '+(y+15)+'v58M1016 '+(y+15)+'v58M1284 '+(y+15)+'v58','#c6d2cd',1.8)+
+L(590,y+36,23,s1,750,teal)+L(590,y+69,23,s2,750,teal)+L(1038,y+36,21,d1,630)+L(1038,y+68,21,d2,630)+L(1308,y+36,21,e1,650)+L(1308,y+68,21,e2,650);
+});
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none" stroke="'+ink+'" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" font-family="PingFang SC, Microsoft YaHei, sans-serif">'+buf+
+box(46,786,1508,86,'#d0f3e7',18,'none')+group(64,801,.32,pictures[4])+L(163,822,25,'主剪按需使用音频同步和自动混音，新版成片渲染后做自动质检。',730,teal)+L(163,855,22,'本人确认发布版本。视频号由 Gemini 在有效登录下操作，遇到登录页交回本人。',610,ink)+R(1514,839,22,'公开教学版',660,teal)+'</svg>'
+}
+const chartText=atlas();
+const asDiagram=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+function largeScene(key,stage=0){return scenes[key](stage).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" ')}
+diagrams.push(['全流程',asDiagram("<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1600\" height=\"900\" viewBox=\"0 0 1600 900\" role=\"group\" aria-labelledby=\"team-title\" xml:lang=\"zh-CN\"><title id=\"team-title\">一条视频，从选对标到下一次选题</title><desc>视频团队日常同时做三件事。研究新题，发布已审的片，再看过去发得怎么样。</desc><defs><marker id=\"team006e62\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#006e62\"/></marker><marker id=\"team405f6d\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#405f6d\"/></marker><marker id=\"team9b480c\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#9b480c\"/></marker><marker id=\"team0d8979\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#0d8979\"/></marker><marker id=\"team102d3e\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#102d3e\"/></marker><style>text{font-family:\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;text-rendering:geometricPrecision}.part:focus{outline:none}.part:focus-visible .base{stroke:#a35416;stroke-width:5}</style></defs><rect class=\"\" x=\"0\" y=\"0\" width=\"1600\" height=\"900\" rx=\"0\" fill=\"#f9faf6\" stroke=\"none\" stroke-width=\"2\"/><rect class=\"\" x=\"0\" y=\"0\" width=\"1600\" height=\"9\" rx=\"0\" fill=\"#006e62\" stroke=\"none\" stroke-width=\"2\"/><rect class=\"\" x=\"62\" y=\"53\" width=\"12\" height=\"48\" rx=\"5\" fill=\"#0d8979\" stroke=\"none\" stroke-width=\"2\"/><text x=\"96\" y=\"94\" font-size=\"49\" font-weight=\"750\" fill=\"#102d3e\" text-anchor=\"start\" >一条视频，从选对标到下一次选题</text><text x=\"64\" y=\"147\" font-size=\"26\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >视频团队日常同时做三件事。研究新题，发布已审的片，再看过去发得怎么样。</text><text x=\"1535\" y=\"74\" font-size=\"23\" font-weight=\"650\" fill=\"#405f6d\" text-anchor=\"end\" >自动化流程构建  /  01</text><text x=\"1535\" y=\"116\" font-size=\"26\" font-weight=\"700\" fill=\"#006e62\" text-anchor=\"end\" >视频团队  /  日常运转</text><path d=\"M396 291H437\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#team006e62)\" /><path d=\"M438 613H397\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#team006e62)\" /><path d=\"M779 291H820\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#team006e62)\" /><path d=\"M821 613H780\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#team006e62)\" /><path d=\"M1162 291H1203\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#team006e62)\" /><path d=\"M1204 613H1163\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#team006e62)\" /><path d=\"M1374 401V502\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#team006e62)\" /><path d=\"M225 503V452H609V403\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#team006e62)\" stroke-dasharray=\"9 10\"/><text x=\"641\" y=\"461\" font-size=\"26\" font-weight=\"700\" fill=\"#006e62\" text-anchor=\"start\" >RSI   把复盘结论带回选题，换一条片再验证</text><g class=\"part\" aria-label=\"01 · 选对标、采样\" data-key=\"team-step01\"><g transform=\"translate(60 187) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"209\" rx=\"19\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"22\" y=\"17\" width=\"51\" height=\"35\" rx=\"17.5\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"47.5\" y=\"41.85\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >01</text><text x=\"88\" y=\"43\" font-size=\"22\" font-weight=\"600\" fill=\"#006e62\" text-anchor=\"start\" >每天 10:00</text><text x=\"23\" y=\"96\" font-size=\"34\" font-weight=\"720\" fill=\"#102d3e\" text-anchor=\"start\" >选对标、采样</text><text x=\"23\" y=\"144\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >先定账号与筛选规则</text><text x=\"23\" y=\"181\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >按作品号查新，拆解样片</text></g></g><g class=\"part\" aria-label=\"02 · 定选题\" data-key=\"team-step02\"><g transform=\"translate(443 187) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"209\" rx=\"19\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"22\" y=\"17\" width=\"51\" height=\"35\" rx=\"17.5\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"47.5\" y=\"41.85\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >02</text><text x=\"88\" y=\"43\" font-size=\"22\" font-weight=\"600\" fill=\"#006e62\" text-anchor=\"start\" >经理 + Gemini</text><text x=\"23\" y=\"96\" font-size=\"34\" font-weight=\"720\" fill=\"#102d3e\" text-anchor=\"start\" >定选题</text><text x=\"23\" y=\"144\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >对照自家数据和素材</text><text x=\"23\" y=\"181\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >各答五问，定要试什么</text></g></g><g class=\"part\" aria-label=\"03 · 写稿或选原声\" data-key=\"team-step03\"><g transform=\"translate(826 187) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"209\" rx=\"19\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"22\" y=\"17\" width=\"51\" height=\"35\" rx=\"17.5\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"47.5\" y=\"41.85\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >03</text><text x=\"88\" y=\"43\" font-size=\"22\" font-weight=\"600\" fill=\"#006e62\" text-anchor=\"start\" >两条路线</text><text x=\"23\" y=\"96\" font-size=\"34\" font-weight=\"720\" fill=\"#102d3e\" text-anchor=\"start\" >写稿或选原声</text><text x=\"23\" y=\"144\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >原创故事先写稿再配音</text><text x=\"23\" y=\"181\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >原声片找原话、留语境</text></g></g><g class=\"part\" aria-label=\"04 · 生成与剪辑\" data-key=\"team-step04\"><g transform=\"translate(1209 187) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"209\" rx=\"19\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"22\" y=\"17\" width=\"51\" height=\"35\" rx=\"17.5\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"47.5\" y=\"41.85\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >04</text><text x=\"88\" y=\"43\" font-size=\"22\" font-weight=\"600\" fill=\"#006e62\" text-anchor=\"start\" >按镜头选工具</text><text x=\"23\" y=\"96\" font-size=\"34\" font-weight=\"720\" fill=\"#102d3e\" text-anchor=\"start\" >生成与剪辑</text><text x=\"23\" y=\"144\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >已有实景直接用</text><text x=\"23\" y=\"181\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >缺镜头再生成，合成出片</text></g></g><g class=\"part\" aria-label=\"05 · 收录与审片\" data-key=\"team-step05\"><g transform=\"translate(1209 509) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"209\" rx=\"19\" fill=\"#fffbf2\" stroke=\"#e8b977\" stroke-width=\"2.1\"/><rect class=\"\" x=\"22\" y=\"17\" width=\"51\" height=\"35\" rx=\"17.5\" fill=\"#fff1d9\" stroke=\"none\" stroke-width=\"2\"/><text x=\"47.5\" y=\"41.85\" font-size=\"21\" font-weight=\"650\" fill=\"#9b480c\" text-anchor=\"middle\" >05</text><text x=\"88\" y=\"43\" font-size=\"22\" font-weight=\"600\" fill=\"#9b480c\" text-anchor=\"start\" >按版本确认</text><text x=\"23\" y=\"96\" font-size=\"34\" font-weight=\"720\" fill=\"#102d3e\" text-anchor=\"start\" >收录与审片</text><text x=\"23\" y=\"144\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >成片和配套文件入库</text><text x=\"23\" y=\"181\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >我确认可以发哪一版</text></g></g><g class=\"part\" aria-label=\"06 · 排片\" data-key=\"team-step06\"><g transform=\"translate(826 509) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"209\" rx=\"19\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"22\" y=\"17\" width=\"51\" height=\"35\" rx=\"17.5\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"47.5\" y=\"41.85\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >06</text><text x=\"88\" y=\"43\" font-size=\"22\" font-weight=\"600\" fill=\"#006e62\" text-anchor=\"start\" >每天 10:30</text><text x=\"23\" y=\"96\" font-size=\"34\" font-weight=\"720\" fill=\"#102d3e\" text-anchor=\"start\" >排片</text><text x=\"23\" y=\"144\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >先保留已排的时段</text><text x=\"23\" y=\"181\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >再从已审库存补空档</text></g></g><g class=\"part\" aria-label=\"07 · 逐站发布\" data-key=\"team-step07\"><g transform=\"translate(443 509) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"209\" rx=\"19\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"22\" y=\"17\" width=\"51\" height=\"35\" rx=\"17.5\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"47.5\" y=\"41.85\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >07</text><text x=\"88\" y=\"43\" font-size=\"22\" font-weight=\"600\" fill=\"#006e62\" text-anchor=\"start\" >按档执行</text><text x=\"23\" y=\"96\" font-size=\"34\" font-weight=\"720\" fill=\"#102d3e\" text-anchor=\"start\" >逐站发布</text><text x=\"23\" y=\"144\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >核账号、版本和回执</text><text x=\"23\" y=\"181\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >卡在哪一站就停哪一站</text></g></g><g class=\"part\" aria-label=\"08 · 采数与复盘\" data-key=\"team-step08\"><g transform=\"translate(60 509) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"209\" rx=\"19\" fill=\"#eefaf4\" stroke=\"#67ac96\" stroke-width=\"2.1\"/><rect class=\"\" x=\"22\" y=\"17\" width=\"51\" height=\"35\" rx=\"17.5\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"47.5\" y=\"41.85\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >08</text><text x=\"88\" y=\"43\" font-size=\"22\" font-weight=\"600\" fill=\"#006e62\" text-anchor=\"start\" >每天 10:00 采数</text><text x=\"23\" y=\"96\" font-size=\"34\" font-weight=\"720\" fill=\"#102d3e\" text-anchor=\"start\" >采数与复盘</text><text x=\"23\" y=\"144\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >看自己的播放与涨粉</text><text x=\"23\" y=\"181\" font-size=\"24\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >拿反例检验选题判断</text></g></g><rect class=\"\" x=\"60\" y=\"783\" width=\"1480\" height=\"85\" rx=\"20\" fill=\"#102d3e\" stroke=\"none\" stroke-width=\"2\"/><text x=\"91\" y=\"836\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" >研究候选、已收录、已批准、已发布，分别有记录。</text><text x=\"1504\" y=\"836\" font-size=\"24\" font-weight=\"550\" fill=\"#b2f0d9\" text-anchor=\"end\" >周三、周六 20:00 复盘和备片</text></svg>")]);
+diagrams.push(['采集筛选',asDiagram("<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1600\" height=\"900\" viewBox=\"0 0 1600 900\" role=\"group\" aria-labelledby=\"research-title\" xml:lang=\"zh-CN\"><title id=\"research-title\">295 赞的留下了，1,314 赞的为什么跳过？</title><desc>12 月 28 日参考账号日研。先说清楚跟谁学、准备学什么，再决定哪些作品值得拿来拆。</desc><defs><marker id=\"research006e62\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#006e62\"/></marker><marker id=\"research405f6d\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#405f6d\"/></marker><marker id=\"research9b480c\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#9b480c\"/></marker><marker id=\"research0d8979\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#0d8979\"/></marker><marker id=\"research102d3e\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#102d3e\"/></marker><style>text{font-family:\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;text-rendering:geometricPrecision}.part:focus{outline:none}.part:focus-visible .base{stroke:#a35416;stroke-width:5}</style></defs><rect class=\"\" x=\"0\" y=\"0\" width=\"1600\" height=\"900\" rx=\"0\" fill=\"#f9faf6\" stroke=\"none\" stroke-width=\"2\"/><rect class=\"\" x=\"0\" y=\"0\" width=\"1600\" height=\"9\" rx=\"0\" fill=\"#006e62\" stroke=\"none\" stroke-width=\"2\"/><rect class=\"\" x=\"62\" y=\"53\" width=\"12\" height=\"48\" rx=\"5\" fill=\"#0d8979\" stroke=\"none\" stroke-width=\"2\"/><text x=\"96\" y=\"94\" font-size=\"49\" font-weight=\"750\" fill=\"#102d3e\" text-anchor=\"start\" >295 赞的留下了，1,314 赞的为什么跳过？</text><text x=\"64\" y=\"147\" font-size=\"26\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >12 月 28 日参考账号日研。先说清楚跟谁学、准备学什么，再决定哪些作品值得拿来拆。</text><text x=\"1535\" y=\"74\" font-size=\"23\" font-weight=\"650\" fill=\"#405f6d\" text-anchor=\"end\" >自动化流程构建  /  01</text><text x=\"1535\" y=\"116\" font-size=\"26\" font-weight=\"700\" fill=\"#006e62\" text-anchor=\"end\" >视频团队  /  参考账号</text><path d=\"M396 338h40\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#research006e62)\" /><g class=\"part\" aria-label=\"固定观察\" data-key=\"research-a0\"><g transform=\"translate(60 186) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"284\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"23\" y=\"24\" width=\"54\" height=\"38\" rx=\"19\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"50\" y=\"50.35\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >01</text><text x=\"91\" y=\"54\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >固定观察</text><text x=\"23\" y=\"125\" font-size=\"44\" font-weight=\"730\" fill=\"#006e62\" text-anchor=\"start\" >8 个账号</text><text x=\"23\" y=\"180\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >3 个只看超 5,000 赞</text><text x=\"23\" y=\"217\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >1 个只看超 3,000 赞</text><text x=\"23\" y=\"254\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >另 4 个按公开范围看</text></g></g><path d=\"M779 338h40\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#research006e62)\" /><g class=\"part\" aria-label=\"比作品号\" data-key=\"research-a1\"><g transform=\"translate(443 186) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"284\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"23\" y=\"24\" width=\"54\" height=\"38\" rx=\"19\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"50\" y=\"50.35\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >02</text><text x=\"91\" y=\"54\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >比作品号</text><text x=\"23\" y=\"125\" font-size=\"44\" font-weight=\"730\" fill=\"#006e62\" text-anchor=\"start\" >806 → 812</text><text x=\"23\" y=\"180\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >对照上一次完整清单</text><text x=\"23\" y=\"217\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >检查新出现的作品号</text><text x=\"23\" y=\"254\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >也看旧作有无过线</text></g></g><path d=\"M1162 338h40\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#research006e62)\" /><g class=\"part\" aria-label=\"逐号筛选\" data-key=\"research-a2\"><g transform=\"translate(826 186) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"284\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"23\" y=\"24\" width=\"54\" height=\"38\" rx=\"19\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"50\" y=\"50.35\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >03</text><text x=\"91\" y=\"54\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >逐号筛选</text><text x=\"23\" y=\"125\" font-size=\"44\" font-weight=\"730\" fill=\"#006e62\" text-anchor=\"start\" >新见 6 条</text><text x=\"23\" y=\"180\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >按账号规则留下 3 条</text><text x=\"23\" y=\"217\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >另外 3 条未达门槛</text><text x=\"23\" y=\"254\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >没有旧作新过线</text></g></g><g class=\"part\" aria-label=\"做研究\" data-key=\"research-a3\"><g transform=\"translate(1209 186) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"331\" height=\"284\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><rect class=\"\" x=\"23\" y=\"24\" width=\"54\" height=\"38\" rx=\"19\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"50\" y=\"50.35\" font-size=\"21\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >04</text><text x=\"91\" y=\"54\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >做研究</text><text x=\"23\" y=\"125\" font-size=\"44\" font-weight=\"730\" fill=\"#006e62\" text-anchor=\"start\" >3 条候选</text><text x=\"23\" y=\"180\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >对齐原话、时间和画面</text><text x=\"23\" y=\"217\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >拆开头、转折和落点</text><text x=\"23\" y=\"254\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >复核后才能入参考库</text></g></g><g class=\"part\" aria-label=\"为什么保留这条？\" data-key=\"research-low\"><g transform=\"translate(60 513) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"720\" height=\"221\" rx=\"22\" fill=\"#ebf8f3\" stroke=\"#84b8ab\" stroke-width=\"2.1\"/><rect class=\"\" x=\"28\" y=\"25\" width=\"162\" height=\"43\" rx=\"21.5\" fill=\"#ffffff\" stroke=\"none\" stroke-width=\"2\"/><text x=\"109\" y=\"54.55\" font-size=\"23\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >进入研究</text><text x=\"213\" y=\"57\" font-size=\"27\" font-weight=\"640\" fill=\"#102d3e\" text-anchor=\"start\" >账号 A   /   约 295 赞</text><text x=\"28\" y=\"125\" font-size=\"34\" font-weight=\"680\" fill=\"#006e62\" text-anchor=\"start\" >这个账号看全部公开作品</text><text x=\"28\" y=\"180\" font-size=\"24\" font-weight=\"490\" fill=\"#405f6d\" text-anchor=\"start\" >作品号新出现，标题却与旧作相同，保留疑点。</text></g></g><g class=\"part\" aria-label=\"为什么跳过这条？\" data-key=\"research-high\"><g transform=\"translate(820 513) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"720\" height=\"221\" rx=\"22\" fill=\"#fffbf3\" stroke=\"#e9c68a\" stroke-width=\"2.1\"/><rect class=\"\" x=\"28\" y=\"25\" width=\"162\" height=\"43\" rx=\"21.5\" fill=\"#fff1d9\" stroke=\"none\" stroke-width=\"2\"/><text x=\"109\" y=\"54.55\" font-size=\"23\" font-weight=\"650\" fill=\"#9b480c\" text-anchor=\"middle\" >本次跳过</text><text x=\"213\" y=\"57\" font-size=\"27\" font-weight=\"640\" fill=\"#102d3e\" text-anchor=\"start\" >账号 B   /   约 1,314 赞</text><text x=\"28\" y=\"125\" font-size=\"34\" font-weight=\"680\" fill=\"#9b480c\" text-anchor=\"start\" >这个账号只研究超过 5,000 赞的</text><text x=\"28\" y=\"180\" font-size=\"24\" font-weight=\"490\" fill=\"#405f6d\" text-anchor=\"start\" >本次没达到要求。下一次再看旧作有没有过线。</text></g></g><rect class=\"\" x=\"60\" y=\"783\" width=\"1480\" height=\"85\" rx=\"20\" fill=\"#102d3e\" stroke=\"none\" stroke-width=\"2\"/><text x=\"91\" y=\"836\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" >这一轮交出来的是三份研究材料，选题还要单独做。</text><text x=\"1504\" y=\"836\" font-size=\"24\" font-weight=\"550\" fill=\"#b2f0d9\" text-anchor=\"end\" >主页显示值  /  2026.12.28</text></svg>")]);
+diagrams.push(['切镜示意',asDiagram(largeScene('sound'))]);
+diagrams.push(['两条制片线',asDiagram("<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1600\" height=\"900\" viewBox=\"0 0 1600 900\" role=\"group\" aria-labelledby=\"produce-title\" xml:lang=\"zh-CN\"><title id=\"produce-title\">同一支 AI 团队，两种做片方法</title><desc>先看手上有什么。讲者已经把话说清楚，就去找那一段。写一个新故事，要先把人和动作想明白。</desc><defs><marker id=\"produce006e62\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#006e62\"/></marker><marker id=\"produce405f6d\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#405f6d\"/></marker><marker id=\"produce9b480c\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#9b480c\"/></marker><marker id=\"produce0d8979\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#0d8979\"/></marker><marker id=\"produce102d3e\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#102d3e\"/></marker><style>text{font-family:\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;text-rendering:geometricPrecision}.part:focus{outline:none}.part:focus-visible .base{stroke:#a35416;stroke-width:5}</style></defs><rect class=\"\" x=\"0\" y=\"0\" width=\"1600\" height=\"900\" rx=\"0\" fill=\"#f9faf6\" stroke=\"none\" stroke-width=\"2\"/><rect class=\"\" x=\"0\" y=\"0\" width=\"1600\" height=\"9\" rx=\"0\" fill=\"#006e62\" stroke=\"none\" stroke-width=\"2\"/><rect class=\"\" x=\"62\" y=\"53\" width=\"12\" height=\"48\" rx=\"5\" fill=\"#0d8979\" stroke=\"none\" stroke-width=\"2\"/><text x=\"96\" y=\"94\" font-size=\"49\" font-weight=\"750\" fill=\"#102d3e\" text-anchor=\"start\" >同一支 AI 团队，两种做片方法</text><text x=\"64\" y=\"147\" font-size=\"26\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >先看手上有什么。讲者已经把话说清楚，就去找那一段。写一个新故事，要先把人和动作想明白。</text><text x=\"1535\" y=\"74\" font-size=\"23\" font-weight=\"650\" fill=\"#405f6d\" text-anchor=\"end\" >自动化流程构建  /  01</text><text x=\"1535\" y=\"116\" font-size=\"26\" font-weight=\"700\" fill=\"#006e62\" text-anchor=\"end\" >视频团队  /  制作分工</text><g transform=\"translate(60 188) scale(1)\"><rect class=\"\" x=\"0\" y=\"0\" width=\"207\" height=\"254\" rx=\"20\" fill=\"#dff5ed\" stroke=\"none\" stroke-width=\"2\"/><text x=\"22\" y=\"51\" font-size=\"28\" font-weight=\"700\" fill=\"#006e62\" text-anchor=\"start\" >原声片</text><text x=\"22\" y=\"113\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >允许别人</text><text x=\"22\" y=\"152\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >不喜欢你</text><text x=\"22\" y=\"218\" font-size=\"22\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"start\" >原话 + 实景</text></g><path d=\"M681 315h35\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#produce006e62)\" /><g class=\"part\" aria-label=\"原声片 · 选段和写镜头方案\" data-key=\"produce-r00\"><g transform=\"translate(290 188) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"386\" height=\"254\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"48\" font-size=\"23\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"start\" >01    选题与文稿</text><text x=\"23\" y=\"100\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >选段和写镜头方案</text><text x=\"23\" y=\"150\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >保留讲者原话和立场</text><text x=\"23\" y=\"187\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >五问定题，再对语境</text><text x=\"23\" y=\"224\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >《麦克疯》第 30 期</text></g></g><path d=\"M1113 315h35\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#produce006e62)\" /><g class=\"part\" aria-label=\"原声片 · 找原镜头接街拍\" data-key=\"produce-r01\"><g transform=\"translate(722 188) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"386\" height=\"254\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"48\" font-size=\"23\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"start\" >02    声音和画面</text><text x=\"23\" y=\"100\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >找原镜头接街拍</text><text x=\"23\" y=\"150\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >原声和嘴型对齐</text><text x=\"23\" y=\"187\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >讲者出镜，再切街景</text><text x=\"23\" y=\"224\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >不用合成声音或镜头</text></g></g><g class=\"part\" aria-label=\"原声片 · 改配乐，不改切点\" data-key=\"produce-r02\"><g transform=\"translate(1154 188) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"386\" height=\"254\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"48\" font-size=\"23\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"start\" >03    主剪与复核</text><text x=\"23\" y=\"100\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >改配乐，不改切点</text><text x=\"23\" y=\"150\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >伴奏提前到开头</text><text x=\"23\" y=\"187\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >复核字、声音和画面</text><text x=\"23\" y=\"224\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >按成片版本确认</text></g></g><g transform=\"translate(60 488) scale(1)\"><rect class=\"\" x=\"0\" y=\"0\" width=\"207\" height=\"254\" rx=\"20\" fill=\"#fff1d9\" stroke=\"none\" stroke-width=\"2\"/><text x=\"22\" y=\"51\" font-size=\"28\" font-weight=\"700\" fill=\"#9b480c\" text-anchor=\"start\" >原创故事</text><text x=\"22\" y=\"113\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >爸来我家住</text><text x=\"22\" y=\"152\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >总在周三走</text><text x=\"22\" y=\"218\" font-size=\"22\" font-weight=\"650\" fill=\"#9b480c\" text-anchor=\"start\" >新稿 + 生成</text></g><path d=\"M681 615h35\" fill=\"none\" stroke=\"#9b480c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#produce9b480c)\" /><g class=\"part\" aria-label=\"原创故事 · 文稿岗写初稿\" data-key=\"produce-r10\"><g transform=\"translate(290 488) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"386\" height=\"254\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"48\" font-size=\"23\" font-weight=\"650\" fill=\"#9b480c\" text-anchor=\"start\" >01    选题与文稿</text><text x=\"23\" y=\"100\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >文稿岗写初稿</text><text x=\"23\" y=\"150\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >经理与 Gemini 讨论</text><text x=\"23\" y=\"187\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >核人物动机和前后文</text><text x=\"23\" y=\"224\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >定下能直接讲的稿子</text></g></g><path d=\"M1113 615h35\" fill=\"none\" stroke=\"#9b480c\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#produce9b480c)\" /><g class=\"part\" aria-label=\"原创故事 · 先配音，再做镜头\" data-key=\"produce-r11\"><g transform=\"translate(722 488) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"386\" height=\"254\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"48\" font-size=\"23\" font-weight=\"650\" fill=\"#9b480c\" text-anchor=\"start\" >02    声音和画面</text><text x=\"23\" y=\"100\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >先配音，再做镜头</text><text x=\"23\" y=\"150\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >本地 Qwen3-TTS 配音</text><text x=\"23\" y=\"187\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >H3 生成需要的镜头</text><text x=\"23\" y=\"224\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >Mac 和 Windows 分担</text></g></g><g class=\"part\" aria-label=\"原创故事 · 倒茶错了，修一镜\" data-key=\"produce-r12\"><g transform=\"translate(1154 488) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"386\" height=\"254\" rx=\"22\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"48\" font-size=\"23\" font-weight=\"650\" fill=\"#9b480c\" text-anchor=\"start\" >03    主剪与复核</text><text x=\"23\" y=\"100\" font-size=\"31\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >倒茶错了，修一镜</text><text x=\"23\" y=\"150\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >换掉 118 帧</text><text x=\"23\" y=\"187\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >其余 1,495 帧不动</text><text x=\"23\" y=\"224\" font-size=\"25\" font-weight=\"530\" fill=\"#405f6d\" text-anchor=\"start\" >保留原来的声音</text></g></g><rect class=\"\" x=\"60\" y=\"783\" width=\"1480\" height=\"85\" rx=\"20\" fill=\"#102d3e\" stroke=\"none\" stroke-width=\"2\"/><text x=\"91\" y=\"836\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" >视频、双封面、字幕、文案和三份核对文件，按版本交齐。</text><text x=\"1504\" y=\"836\" font-size=\"24\" font-weight=\"550\" fill=\"#b2f0d9\" text-anchor=\"end\" >收录之后，再核发布许可</text></svg>")]);
+diagrams.push(['系统分工',asDiagram("<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1600\" height=\"900\" viewBox=\"0 0 1600 900\" role=\"group\" aria-labelledby=\"system-title\" xml:lang=\"zh-CN\"><title id=\"system-title\">我的视频自动化系统，谁在调用谁？</title><desc>个人实践的逻辑架构。每个项目有自己的素材、规则和授权，主号与其他视频项目分开运行。</desc><defs><marker id=\"system006e62\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#006e62\"/></marker><marker id=\"system405f6d\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#405f6d\"/></marker><marker id=\"system9b480c\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#9b480c\"/></marker><marker id=\"system0d8979\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#0d8979\"/></marker><marker id=\"system102d3e\" markerWidth=\"14\" markerHeight=\"14\" refX=\"12\" refY=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L14 7L0 14L3 7Z\" fill=\"#102d3e\"/></marker><style>text{font-family:\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;text-rendering:geometricPrecision}.part:focus{outline:none}.part:focus-visible .base{stroke:#a35416;stroke-width:5}</style></defs><rect class=\"\" x=\"0\" y=\"0\" width=\"1600\" height=\"900\" rx=\"0\" fill=\"#f9faf6\" stroke=\"none\" stroke-width=\"2\"/><rect class=\"\" x=\"0\" y=\"0\" width=\"1600\" height=\"9\" rx=\"0\" fill=\"#006e62\" stroke=\"none\" stroke-width=\"2\"/><rect class=\"\" x=\"62\" y=\"53\" width=\"12\" height=\"48\" rx=\"5\" fill=\"#0d8979\" stroke=\"none\" stroke-width=\"2\"/><text x=\"96\" y=\"94\" font-size=\"49\" font-weight=\"750\" fill=\"#102d3e\" text-anchor=\"start\" >我的视频自动化系统，谁在调用谁？</text><text x=\"64\" y=\"147\" font-size=\"26\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >个人实践的逻辑架构。每个项目有自己的素材、规则和授权，主号与其他视频项目分开运行。</text><text x=\"1535\" y=\"74\" font-size=\"23\" font-weight=\"650\" fill=\"#405f6d\" text-anchor=\"end\" >自动化流程构建  /  01</text><text x=\"1535\" y=\"116\" font-size=\"26\" font-weight=\"700\" fill=\"#006e62\" text-anchor=\"end\" >专业版  /  系统架构</text><rect class=\"\" x=\"527\" y=\"186\" width=\"526\" height=\"471\" rx=\"26\" fill=\"#e3f2ee\" stroke=\"#acd5c9\" stroke-width=\"2\"/><text x=\"790\" y=\"232\" font-size=\"31\" font-weight=\"750\" fill=\"#006e62\" text-anchor=\"middle\" >Codex Team Runtime</text><text x=\"62\" y=\"228\" font-size=\"27\" font-weight=\"650\" fill=\"#405f6d\" text-anchor=\"start\" >项目输入</text><text x=\"1166\" y=\"228\" font-size=\"27\" font-weight=\"650\" fill=\"#405f6d\" text-anchor=\"start\" >按任务调用的工具</text><path d=\"M422 338H567\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system006e62)\" /><text x=\"472\" y=\"321\" font-size=\"23\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >定目标</text><path d=\"M422 535H567\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system006e62)\" /><text x=\"472\" y=\"517\" font-size=\"23\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"middle\" >供制作</text><path d=\"M694 389V476\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system006e62)\" /><text x=\"708\" y=\"442\" font-size=\"22\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"start\" >分派</text><path d=\"M877 476V389\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system006e62)\" /><text x=\"891\" y=\"442\" font-size=\"22\" font-weight=\"650\" fill=\"#006e62\" text-anchor=\"start\" >交回复核</text><path d=\"M1006 555H1100V305\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"1100\" cy=\"555\" r=\"6\" fill=\"#006e62\"/><circle cx=\"1100\" cy=\"449\" r=\"6\" fill=\"#006e62\"/><path d=\"M1100 555V593\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M1100 305H1159\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system006e62)\" /><path d=\"M1100 449H1159\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system006e62)\" /><path d=\"M1100 593H1159\" fill=\"none\" stroke=\"#006e62\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system006e62)\" /><path d=\"M790 628V727\" fill=\"none\" stroke=\"#405f6d\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system405f6d)\" /><text x=\"812\" y=\"694\" font-size=\"22\" font-weight=\"620\" fill=\"#405f6d\" text-anchor=\"start\" >按项目留记录</text><path d=\"M1351 663V727\" fill=\"none\" stroke=\"#405f6d\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#system405f6d)\" /><g class=\"part\" aria-label=\"项目入口与权限\" data-key=\"system-owner\"><g transform=\"translate(60 260) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"359\" height=\"146\" rx=\"18\" fill=\"#fff1d9\" stroke=\"#ebc990\" stroke-width=\"2.1\"/><text x=\"23\" y=\"41\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >我和个人门户</text><text x=\"23\" y=\"82\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >我提出要求，确定发哪一版</text><text x=\"23\" y=\"116\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >在个人门户查看项目进展</text></g></g><g class=\"part\" aria-label=\"哪些信息进入制作\" data-key=\"system-input\"><g transform=\"translate(60 464) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"359\" height=\"146\" rx=\"18\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"41\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >项目资料</text><text x=\"23\" y=\"82\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >主号用口述、实录和留言</text><text x=\"23\" y=\"116\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >参考清单按项目选用</text></g></g><g class=\"part\" aria-label=\"管理与验收\" data-key=\"system-mgr\"><g transform=\"translate(573 254) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"433\" height=\"132\" rx=\"18\" fill=\"#102d3e\" stroke=\"#102d3e\" stroke-width=\"2.1\"/><text x=\"23\" y=\"41\" font-size=\"29\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"start\" >Manager  ·  项目管理</text><text x=\"23\" y=\"82\" font-size=\"23\" font-weight=\"500\" fill=\"#b2f0d9\" text-anchor=\"start\" >确定分工、验收条件和权限</text><text x=\"23\" y=\"116\" font-size=\"23\" font-weight=\"500\" fill=\"#b2f0d9\" text-anchor=\"start\" >独立看结果，没过就退回</text></g></g><g class=\"part\" aria-label=\"执行与调用\" data-key=\"system-ops\"><g transform=\"translate(573 481) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"433\" height=\"143\" rx=\"18\" fill=\"#ffffff\" stroke=\"#82c8b6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"41\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >执行任务的 Agent</text><text x=\"23\" y=\"82\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >Worker 按分工做片并交付</text><text x=\"23\" y=\"116\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >获授权的会话才操作平台</text></g></g><g class=\"part\" aria-label=\"模型与媒体工具\" data-key=\"system-u0\"><g transform=\"translate(1165 242) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"375\" height=\"130\" rx=\"18\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"41\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >模型与媒体工具</text><text x=\"23\" y=\"82\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >GPT、本地模型、剪辑脚本</text><text x=\"23\" y=\"116\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >按需做稿件、配音和剪辑</text></g></g><g class=\"part\" aria-label=\"发布工具\" data-key=\"system-u1\"><g transform=\"translate(1165 386) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"375\" height=\"130\" rx=\"18\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"41\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >发布工具</text><text x=\"23\" y=\"82\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >通过浏览器提交指定版本</text><text x=\"23\" y=\"116\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >核对平台回执和作品状态</text></g></g><g class=\"part\" aria-label=\"复盘工具\" data-key=\"system-u2\"><g transform=\"translate(1165 530) scale(1)\"><rect class=\"base\" x=\"0\" y=\"0\" width=\"375\" height=\"130\" rx=\"18\" fill=\"#ffffff\" stroke=\"#c8d8d6\" stroke-width=\"2.1\"/><text x=\"23\" y=\"41\" font-size=\"29\" font-weight=\"700\" fill=\"#102d3e\" text-anchor=\"start\" >复盘工具</text><text x=\"23\" y=\"82\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >按作品号整理数据和评论</text><text x=\"23\" y=\"116\" font-size=\"23\" font-weight=\"500\" fill=\"#405f6d\" text-anchor=\"start\" >把可验证的问题带回选题</text></g></g><g class=\"part\" aria-label=\"为什么能跨会话接着做\" data-key=\"system-store\"><rect class=\"base\" x=\"60\" y=\"731\" width=\"1480\" height=\"135\" rx=\"19\" fill=\"#102d3e\" stroke=\"#102d3e\" stroke-width=\"2.1\"/><text x=\"89\" y=\"788\" font-size=\"29\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"start\" >跨会话接续</text><text x=\"89\" y=\"830\" font-size=\"22\" font-weight=\"550\" fill=\"#b2f0d9\" text-anchor=\"start\" >按项目和版本读取</text><path d=\"M353 758v80\" fill=\"none\" stroke=\"#446376\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"384\" y=\"786\" font-size=\"26\" font-weight=\"650\" fill=\"#ffffff\" text-anchor=\"start\" >任务与方法</text><text x=\"384\" y=\"829\" font-size=\"23\" font-weight=\"530\" fill=\"#b2f0d9\" text-anchor=\"start\" >任务进展、验收条件、Skill</text><path d=\"M733 758v80\" fill=\"none\" stroke=\"#446376\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"764\" y=\"786\" font-size=\"26\" font-weight=\"650\" fill=\"#ffffff\" text-anchor=\"start\" >制作文件</text><text x=\"764\" y=\"829\" font-size=\"23\" font-weight=\"530\" fill=\"#b2f0d9\" text-anchor=\"start\" >素材、稿件、成片和封面</text><path d=\"M1113 758v80\" fill=\"none\" stroke=\"#446376\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"1144\" y=\"786\" font-size=\"26\" font-weight=\"650\" fill=\"#ffffff\" text-anchor=\"start\" >授权与实绩</text><text x=\"1144\" y=\"829\" font-size=\"23\" font-weight=\"530\" fill=\"#b2f0d9\" text-anchor=\"start\" >版本校验、回执、作品号、数据</text></g></svg>")]);
+diagrams.push(['剪辑工具',asDiagram(largeScene('mix'))]);
+diagrams.push(['发后确认',asDiagram(largeScene('receipt',2))]);
+diagrams.push(['Skill 全景','data:image/svg+xml;charset=utf-8,'+encodeURIComponent(chartText)]);
+
+
+let reader=null;
+const readerStyles='*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:22px clamp(18px,4vw,50px);color:#f7f7f0;background:#102932;font-family:"PingFang SC","Microsoft YaHei",sans-serif}header,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;font-weight:600;color:#c7e6e2}header b{font-size:17px;color:#ffe7a7;margin-right:auto}h1{font-size:clamp(23px,4vw,34px);line-height:1.4;margin:24px 0 20px;color:#8aeaCA}p{font-size:clamp(21px,3.5vw,31px);font-weight:540;line-height:1.72;margin:16px 0}aside{background:#1f414a;color:#ffdf97;font-size:19px;font-weight:650;border-radius:13px;padding:11px 15px;line-height:1.5}button{border:1px solid #629797;background:#254950;color:#fffdf4;font:inherit;border-radius:12px;padding:10px 15px;cursor:pointer}button:hover{background:#007d70}footer{margin-top:24px;border-top:1px solid #55747b;padding:18px 0;font-size:17px;line-height:1.6}';
+function openReader(){
+ if(reader&&!reader.closed){hide();reader.focus();updateReader();return}
+ let win;
+ try{win=window.open('about:blank','_blank','popup=yes,width=700,height=800,resizable=yes,scrollbars=yes')}catch{}
+ if(!win){$('#pop').textContent='未能开窗，可继续在本页看稿';return}
+ reader=win;
+ const doc=reader.document;
+ doc.title='老谢聊 AI · 讲者提词窗';doc.documentElement.lang='zh-CN';
+ const css=doc.createElement('style');css.textContent=readerStyles;doc.head.appendChild(css);
+ doc.body.innerHTML='<header><b></b><button data-dir="-1">← 上一页</button><button data-dir="1">下一页 →</button></header><main></main><footer></footer>';
+ doc.addEventListener('click',e=>{if(e.target.dataset.dir)show(dest(pos+Number(e.target.dataset.dir)));if(e.target.id==='toggle')$('#demo')?.click()});
+ win.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.repeat)return;
+ let k=e.key.toLowerCase();
+ if(k==='arrowright'||k==='pagedown')show(dest(pos+1));else if(k==='arrowleft'||k==='pageup')show(dest(pos-1));
+ else if(k==='h')show(-1);else if(k==='0')show(0);else if(k===' '&&$('#demo'))$('#demo').click();else return;
+ e.preventDefault()});
+ hide();updateReader();
+}
+function updateReader(){
+ if(!reader||reader.closed)return;
+ try{
+ let doc=reader.document,p=cur(),act=$('#demo'),next=pages[pos+1]||brief;
+ doc.querySelector('header b').textContent=pos===-1?'片头':pos===0?'总图':two(pos)+' / '+last+'　'+steps[p.c-1][0];
+ let tip=act?'<aside>演示　'+$('.demo strong').textContent+'　<button id="toggle">'+act.textContent+'</button></aside>':pos===0?'<aside>主画面按 K 看 Skill 全景，按 D 看技术图解。</aside>':'';
+ doc.querySelector('main').innerHTML='<h1>'+p.title+'</h1>'+tip+p.note.split('|').map(t=>'<p>'+t+'</p>').join('');
+ doc.querySelector('footer').textContent='下一页　'+(pos===last||pos===-1?'流程总图':next.title);
+ reader.scrollTo(0,0);
+ }catch{reader=null}
+}
+window.addEventListener('pagehide',()=>{try{if(reader&&!reader.closed&&reader.location.href==='about:blank')reader.close()}catch{}});
+
+const app=$('#app'),panel=$('#panel'),last=pages.length-1;
+const keys={toc:'g',notes:'n',skill:'s',chart:'d'};
+const names={toc:'章节目录',notes:'本页讲稿',skill:'Skill 索引',chart:'技术图解'};
+const marks={
+toc:icon('<path d="M5 9H7M5 20H7M5 31H7M15 9H35M15 20H35M15 31H35"/>'),
+notes:icon('<rect x="7" y="3" width="26" height="34" rx="4"/><path d="M13 13H27M13 20H27M13 27H21"/>'),
+skill:icon('<path d="M4 13L20 4L36 13L20 22ZM4 20L20 29L36 20M4 27L20 36L36 27"/>'),
+chart:icon('<rect x="12" y="4" width="16" height="10" rx="2"/><rect x="3" y="27" width="13" height="9" rx="2"/><rect x="24" y="27" width="13" height="9" rx="2"/><path d="M20 15V21M9 26V21H31V26"/>')};
+let pos=0,mode='',part=0,demo=0;
+const cur=()=>pages[pos]||(pos===-1?lead:brief);
+const two=n=>String(n).padStart(2,'0');
+const dest=i=>i>last?0:i< -1?last:i;
+function navbar(){
+return '<header><button class="brand" data-n="0" aria-label="回到总图">'+brand+'<span>'+(pos<1?'老谢聊 AI':'AI 视频自动化')+'</span><b>专业版</b></button><nav class="topnav">'+
+(pos===0?'<button class="action homebtn" data-n="-1" title="片头 H">片头</button>':'<button class="action homebtn" data-n="0" title="总图 0">'+back+'总图</button>')+
+['目录','图解','Skill','讲稿'].map((s,i)=>{let k=Object.keys(keys)[[0,3,2,1][i]];return '<button class="action" data-mode="'+k+'" title="'+names[k]+' · '+keys[k].toUpperCase()+'">'+marks[k]+s+'</button>'}).join('')+
+'<button class="action" id="full" title="演示 F"></button></nav></header>'}
+function foot(n,c){
+return '<footer><div class="steplist">'+steps.map(([s],i)=>'<button style="'+styleFor(i)+'" data-n="'+first(i+1)+'" class="navitem '+(c===i+1?'active':'')+'"><b>'+(i+1)+'</b>'+s+'</button>').join('')+'</div><div class="turn"><button class="action" data-n="'+(n-1)+'">'+back+'上一页</button><span class="pages">'+two(n)+' / '+last+'</span><button class="next" data-n="'+dest(n+1)+'">'+(n===last?'回总图':'下一页')+arrow+'</button></div></footer>'}
+function sceneView(p,m){
+let extra='',text='';
+if(p.k==='receipt'){text=['查作品列表','核作品详情','重新回放'][m];extra=['首次核查','列表已更新','状态已确认'][m]}
+if(p.k==='save'){text=m?'恢复示例读数':'假设少一次收藏';extra=m?'8.00 → 4.00　排第 3':'8.00　排第 1'}
+return scenes[p.k](m)+(text?'<div class="demo"><strong aria-live="polite">'+extra+'</strong><button id="demo">'+text+(m===(p.k==='save'?1:2)?replay:arrow)+'</button></div>':'')}
+function detail(n){
+let p=pages[n],c=p.c,i=c-1;
+return '<main class="detail" style="'+styleFor(i)+'"><div class="stepname"><em>'+c+'</em>'+steps[i][0]+'<span class="substep">'+two(n-first(c)+1)+' / '+two((c===5?last+1:first(c+1))-first(c))+'</span><button class="cue" data-mode="skill" aria-label="展开本页 Skill"><b>Skill</b> '+p.keys.slice(0,3).join('　·　')+(p.keys.length>3?'　+'+(p.keys.length-3):'')+arrow+'</button></div>'+
+'<h1>'+p.title+'</h1><div class="spread"><div class="scene" aria-label="'+p.title+'">'+sceneView(p,0)+'</div><div class="words"><div class="line"><h2>'+p.h1+'</h2><p>'+p.p1+'</p></div><div class="line"><h2>'+p.h2+'</h2><p>'+p.p2+'</p></div><div class="callout">'+p.end+'</div></div></div></main>'+foot(n,c)
+}
+function show(n,keep=false){
+if(!Number.isInteger(n)||n< -1||n>last)n=0;
+if(!keep)hide();
+pos=n;demo=0;app.innerHTML=navbar()+(n===-1?introPage():n===0?home():detail(n));fullLabel();
+document.title=(n===0?'AI 视频自动化 · 专业版':cur().title+' · 视频自动化');
+updateReader();window.scrollTo(0,0);if(keep&&mode==='notes')overlay('notes');
+try{history.replaceState(null,'',location.href.split('#')[0]+(n===0?'':n===-1?'#intro':'#p'+n))}catch{}
+}
+function hide(){if(panel.open)panel.close();mode='';document.body.classList.remove('modal')}
+function overlay(m,ix){
+mode=m;part=ix??(m==='chart'?cur().g:m==='skill'&&pos<1?5:0);
+let h='<div class="head"><h2 id="paneltitle">'+marks[m]+names[m]+'</h2><span class="where">'+(pos===0?'流程总图':pos===-1?'片头':'第 '+two(pos)+' 页　/　'+steps[cur().c-1][0])+'</span><button class="action dismiss" data-close>返回讲解　×</button></div>';
+const tabs=(arr)=>'<nav class="tabs">'+arr.map((x,i)=>'<button data-ix="'+i+'" aria-pressed="'+(i===part)+'">'+x+'</button>').join('')+'</nav>';
+let body='';
+if(m==='chart'){
+h+=tabs(diagrams.map(g=>g[0]));body='<div class="fig"><img alt="'+diagrams[part][0]+'" src="'+diagrams[part][1]+'"></div>'
+}else if(m==='skill'){
+h+=tabs(codes);
+if(part===5){body='<div class="fig overview"><button class="mapbutton" data-zoom title="展开全景图"><img alt="五步 Skill 分工" src="'+diagrams[7][1]+'"></button></div>'}else{
+let items=[skills.filter(x=>cur().keys.includes(x[0])),skills.slice(0,9),skills.slice(9,19),skills.slice(19),infra][part];
+body='<div class="scroll"><p class="hint">'+[tech[Math.max(pos,0)],'按任务选用。点击任一项可跳到相关讲解页，名称对应本地 Skill。','按系列和镜头需要选用。主案例走的是原声实景路线。','特定的文稿、跨机和沟通任务可选。日常发布和验收仍按原分工。','这里区分模型、程序、后台和待确认的方法。它们不计入前面几个 Skill 分组。'][part]+'</p>'+listRows(items)+(part===0?credits(pos):'')+'</div>';}
+}else if(m==='notes'){
+body='<div class="scroll note"><h3>'+cur().title+'</h3>'+cur().note.split('|').map(t=>'<p>'+t+'</p>').join('')+'<div class="ref"><b>备查</b>　'+cur().src+credits(pos)+'</div></div><div class="noteturn"><button class="action" data-note="-1">'+back+'上一页</button><button class="action" id="pop" title="演示画面不显示提词内容">独立提词窗　↗</button><button class="action" data-note="1">下一页'+arrow+'</button></div>';
+}else{
+body='<div class="scroll"><div class="tocrow"><button data-n="-1">H　片头</button><button data-n="0">0　总图</button><span>S　Skill　　K　全景　　N　讲稿　　D　图解　　F　演示　　Esc　返回</span></div><div class="tocgrid">'+steps.map(([s],i)=>'<section style="'+styleFor(i)+'"><button class="ctitle" data-n="'+first(i+1)+'">'+(i+1)+'　'+s+'</button>'+pages.map((p,j)=>p&&p.c===i+1?'<button data-n="'+j+'" class="titem '+(j===pos?'here':'')+'"><b>'+two(j)+'</b>'+p.title+'</button>':'').join('')+'</section>').join('')+'</div></div>';
+}
+panel.className=m;panel.innerHTML=h+body;
+if(!panel.open)panel.showModal();document.body.classList.add('modal');panel.querySelector('.dismiss').focus({preventScroll:true});
+}
+function step(d){
+if(mode==='notes'){show(dest(pos+d),true);return}
+if(mode==='chart'||mode==='skill'){let k=mode==='chart'?diagrams.length:codes.length;overlay(mode,(part+d+k)%k);return}
+if(!mode)show(dest(pos+d))
+}
+document.addEventListener('click',e=>{
+if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()}
+let b=e.target.closest('button');if(!b)return;let z=b.dataset;
+if(z.n!==undefined)show(+z.n);
+else if(z.mode)overlay(z.mode);
+else if(b.id==='pop')openReader();
+else if(z.zoom!==undefined)overlay('chart',7);
+else if(z.ix!==undefined)overlay(mode,+z.ix);
+else if(z.note)step(+z.note);
+else if(z.close!==undefined)hide();
+else if(b.id==='full')fullscreen();
+else if(b.id==='demo'){demo=(demo+1)%(cur().k==='save'?2:3);$('.scene').innerHTML=sceneView(cur(),demo);updateReader();if(e.detail===0)$('#demo').focus({preventScroll:true})}
+});
+panel.addEventListener('cancel',e=>{e.preventDefault();hide()});
+document.addEventListener('keydown',e=>{
+if(e.metaKey||e.altKey||e.ctrlKey||e.isComposing||e.repeat)return;
+let k=e.key.toLowerCase(),m=Object.keys(keys).find(x=>keys[x]===k);
+if(k==='k')overlay('chart',7);
+else if((k==='enter'||k===' ')&&!mode&&$('#demo')&&document.activeElement.tagName!=='BUTTON')$('#demo').click();
+else if(m){if(mode===m)hide();else overlay(m)}
+else if(k==='escape'){if(mode)hide();else if(document.body.classList.contains('stage'))fullscreen();else show(0)}
+else if(k==='home'||k==='0')show(0);
+else if(k==='h')show(pos===-1?0:-1);
+else if(k==='end')show(last);
+else if(/^[1-5]$/.test(k))show(first(+k));
+else if(k==='arrowright'||k==='pagedown'||(k===' '&&document.activeElement.tagName!=='BUTTON'))step(1);
+else if(k==='arrowleft'||k==='pageup')step(-1);
+else if(k==='f'&&!mode)fullscreen();
+else return;e.preventDefault();
+});
+let finger;
+app.addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0]:null},{passive:true});
+app.addEventListener('touchend',e=>{if(!finger||mode)return;let p=e.changedTouches[0],dx=p.clientX-finger.clientX,dy=p.clientY-finger.clientY;finger=null;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))step(dx<0?1:-1)},{passive:true});
+function viaHash(){if(location.hash==='#skills'){show(0);overlay('chart',7);return}show(location.hash==='#intro'?-1:Number(location.hash.replace(/^#p/,''))||0)}
+window.addEventListener('hashchange',viaHash);viaHash();
+
+</script></body></html>
