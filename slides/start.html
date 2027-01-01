@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 视频自动化 · 五步讲清楚</title>
+<style>
+:root{--ink:#152e39;--teal:#006c62;--sheet:#fffcf4;--soft:#506469;--line:#dcded4;--accent:#ff714e;font-size:min(.0625vw,.111111dvh);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--sheet)}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;font-size:28rem;background:radial-gradient(#253e4311 .9px,transparent 1.2px) 50% 50%/22rem 22rem}
+button{padding:0;cursor:pointer;color:inherit;background:none;border:0;font:inherit;touch-action:manipulation;transition:transform .16s,background .16s}button:focus-visible{outline:5rem solid #178b87;outline-offset:5rem}svg{vertical-align:middle}h1,h2,p{margin:0}
+#app{width:1600rem;height:900rem;position:relative}
+header,footer,.brand,.action,.topnav,.navitem,.next,.caption,.stepname,.task{display:flex;align-items:center}
+header,footer{position:absolute;left:57rem;right:57rem;justify-content:space-between;z-index:2}
+header{top:33rem;height:54rem}footer{bottom:30rem;height:64rem}
+.brand{gap:14rem;font-weight:680;font-size:25rem;letter-spacing:.3rem}.brand svg{width:54rem;height:48rem}.topnav{gap:16rem}
+.action{font-size:22rem;gap:10rem;font-weight:590;padding:11rem 17rem;border:2rem solid #d6dcd2;border-radius:15rem;background:#fffdf8}
+.action:hover,.navitem:hover{background:#e5f4ed}.action svg,.next svg{width:25rem;height:25rem}
+.next{padding:16rem 26rem;border-radius:18rem;background:var(--ink);color:white;gap:14rem;font-weight:620;font-size:24rem}.next svg{stroke:white}.next:hover{background:var(--teal)} 
+main{position:absolute;left:0;top:96rem;width:100%;height:680rem}
+.intro{text-align:center;margin-top:3rem}.intro h1{display:inline-block;font-size:86rem;line-height:1.18;font-weight:820;letter-spacing:-3rem;position:relative}
+.intro h1 span{font-family:Arial,sans-serif;letter-spacing:-5rem;color:var(--teal);font-size:94rem;font-weight:900}
+.intro h1 svg{width:55rem;height:55rem;position:absolute;right:-69rem;top:-1rem}
+.intro p{font-size:31rem;line-height:1.4;color:#405761;font-weight:520;margin-top:13rem}
+.flow{display:flex;position:absolute;top:219rem;left:66rem;right:66rem;justify-content:space-between}
+.card{position:relative;background:white;border:3rem solid var(--ink);border-radius:31rem;width:248rem;height:322rem;box-shadow:0 7rem 0 var(--ink);display:flex;flex-direction:column;align-items:center}
+.card:hover,.card:focus-visible{transform:translateY(-9rem);box-shadow:0 9rem 0 var(--ink)}.card:hover strong{color:var(--teal)}
+.pic{width:100%;height:194rem;border-radius:28rem 28rem 0 0;background:var(--t);display:grid;place-items:center}
+.pic svg{height:179rem;width:218rem;margin-top:5rem}
+.num{position:absolute;top:-23rem;left:17rem;border:3rem solid var(--ink);background:#fffef8;border-radius:50%;width:57rem;height:57rem;display:grid;place-items:center;font:800 31rem/1 Arial,sans-serif}
+.card strong{font-size:37rem;line-height:1.3;letter-spacing:-1rem;font-weight:750;margin-top:15rem}
+.card small{font-size:22rem;margin-top:6rem;font-weight:540;color:#455960}
+.forward{position:absolute;width:38rem;top:151rem;right:-51rem;pointer-events:none}
+.return{overflow:visible;position:absolute;width:1224rem;top:554rem;left:188rem;height:109rem}
+.looptext{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:592rem;display:flex;align-items:center;gap:13rem;padding:9rem 26rem;background:var(--sheet);border-radius:30rem;font-size:28rem;font-weight:690;color:var(--teal)}.looptext svg{width:34rem}
+.caption{font-size:21rem;color:var(--soft);gap:10rem}.caption kbd{border:1.5rem solid #d2d8cf;border-bottom:3rem solid #c3cbc3;border-radius:8rem;padding:3rem 10rem;background:white;font:600 19rem/1.4 Arial}
+.detail{padding:25rem 76rem 0}.stepname{font-size:29rem;color:var(--teal);font-weight:700;gap:14rem}.stepname em{width:46rem;height:46rem;display:grid;place-items:center;border-radius:50%;background:var(--t);color:var(--ink);font:800 26rem Arial;border:2rem solid var(--ink)}
+.detail h1{font-size:60rem;line-height:1.32;font-weight:780;letter-spacing:-1.7rem;margin-top:13rem}
+.spread{display:grid;grid-template-columns:790rem 1fr;gap:53rem;align-items:center;margin-top:37rem}
+.scene{height:450rem;background:var(--t);border:3rem solid var(--ink);border-radius:34rem;overflow:hidden;position:relative;box-shadow:0 6rem 0 var(--ink)}
+.scene>svg{width:100%;height:100%;display:block}
+.words{display:grid;gap:29rem}.words h2{font-size:35rem;font-weight:740;line-height:1.3;margin:0 0 7rem}.words p{font-size:26rem;line-height:1.55;color:#354f58;font-weight:500}
+.words .line{border-left:7rem solid var(--mark);padding-left:21rem}
+.callout{padding:19rem 22rem;font-size:27rem;border-radius:17rem;background:var(--t);font-weight:660;line-height:1.45}
+.steplist{display:flex;gap:12rem}.navitem{font-size:22rem;gap:10rem;font-weight:610;padding:12rem 16rem;border-radius:15rem}.navitem b{font:700 20rem Arial;display:grid;place-items:center;border-radius:50%;width:31rem;height:31rem;background:#fff;border:1.8rem solid #adbdbb}
+.navitem.active{background:var(--t);color:var(--ink)}.navitem.active b{border-color:var(--ink);background:var(--ink);color:white}
+.detail+footer{border-top:1.5rem solid var(--line);height:90rem;padding-top:22rem}.homehint{font-weight:650;color:var(--teal);margin-right:14rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-aspect-ratio: 5/6){
+:root{font-size:.19vw}body{display:block}#app{width:100%;height:auto;padding:23rem}header,main,footer,.flow,.looptext{position:static;width:auto;height:auto;transform:none}
+.brand{font-size:19rem;gap:7rem}.brand svg{width:37rem}.action{font-size:18rem;padding:8rem;gap:4rem}.topnav{gap:5rem}
+.intro{margin:35rem 0}.intro h1,.intro h1 span{font-size:53rem}.intro h1 svg{width:31rem;right:-42rem;top:-9rem}.intro p{font-size:22rem}
+.flow{display:grid;gap:22rem}.card{width:480rem;height:121rem;display:grid;grid-template-columns:157rem 1fr;grid-template-rows:65rem 40rem;align-content:center;border-radius:24rem;box-shadow:0 4rem 0 var(--ink)}
+.pic{grid-row:1/3;height:115rem;border-radius:21rem 0 0 21rem}.pic svg{height:106rem;width:130rem}.card strong{font-size:30rem;margin:0;align-self:end}.card small{font-size:22rem;margin:0}.num{width:41rem;height:41rem;top:-7rem;left:-7rem;font-size:22rem}.return,.forward,.caption{display:none}.looptext{font-size:21rem;padding:23rem 0;justify-content:center}
+footer{margin:3rem 0 20rem;justify-content:center}.detail{padding:22rem 0}.detail h1{font-size:38rem}.stepname{font-size:24rem}.spread{display:block;margin-top:23rem}.scene{width:100%;height:271rem}.words{margin-top:28rem;gap:21rem}.words h2{font-size:27rem}.words p,.callout{font-size:23rem}.detail+footer{height:auto;display:grid;gap:22rem;justify-items:center}.steplist{width:100%;gap:4rem;justify-content:center}.navitem{padding:7rem 6rem;flex-direction:column;font-size:18rem}
+}
+
+.idcard{display:grid;grid-template-columns:550rem 1fr;gap:52rem;align-items:center;padding:45rem 100rem 70rem}
+.idcard .photo svg{width:100%}.idcard h1{font-size:116rem;font-family:Arial;font-weight:850;letter-spacing:-5rem;line-height:1.1}.idcard h2{font-size:51rem;font-weight:700;color:var(--teal);margin:16rem 0 46rem}
+.idcard p{font-size:32rem;margin:18rem 0;font-weight:520}.idcard p strong{font-size:45rem;color:var(--ink);font-weight:800}
+.badge{display:inline-block;width:max-content;background:#ffdc74;border:3rem solid var(--ink);padding:7rem 21rem;font-size:25rem;font-weight:650;border-radius:40rem;transform:rotate(-3deg);margin-bottom:20rem}
+.stage .topnav,.stage footer{opacity:0;transition:opacity .16s}.stage .topnav:hover,.stage footer:hover,.stage .topnav:focus-within,.stage footer:focus-within{opacity:1}
+@media(max-aspect-ratio:5/6){.idcard{display:flex;flex-direction:column;padding:30rem 0;gap:15rem;text-align:center}.idcard .photo svg{width:338rem}.idcard h1{font-size:73rem}.idcard h2{font-size:29rem;margin:4rem 0}.idcard p{font-size:23rem}.idcard p strong{font-size:28rem}.action{gap:4rem;padding:6rem}.topnav{gap:4rem}.brand{font-size:18rem}}
+</style></head>
+<body><div id="app"></div><script>
+const ink='#152e39',paper='#fffdf6',jade='#008373',sun='#ffc441',rose='#ff7958',blue='#69aff5',mint='#70d9b5';
+const $=s=>document.querySelector(s);
+const art=(d,v='0 0 220 180')=>'<svg aria-hidden="true" viewBox="'+v+'" fill="none" stroke="'+ink+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">'+d+'</svg>';
+function label(x,y,size,s,weight=650,color=ink,align='middle'){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+align+'" font-weight="'+weight+'" stroke="none" fill="'+color+'">'+s+'</text>'}
+const group=(x,y,k,body)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+body+'</g>';
+const star='<path fill="#ffca3c" d="M24 1Q26 22 46 24Q26 26 24 47Q22 26 2 24Q22 22 24 1Z"/>';
+const icon=d=>art(d,'0 0 40 40').replace('4.2','3.2');
+const arrow=icon('<path d="M4 20H35M22 7L35 20L22 33"/>');
+const back=icon('<path d="M36 20H5M18 7L5 20L18 33"/>');
+const replay=icon('<path d="M6 16A15 15 0 1 1 8 29M5 5V17H17"/>');
+const brand=art('<rect x="3" y="7" width="44" height="35" rx="11" fill="#ff8059"/><path d="M21 16L34 24L21 33Z" fill="#fff" stroke-width="2.4"/>'+group(36,0,.4,star),'0 0 57 49');
+const camera='<rect x="0" y="0" width="110" height="86" rx="13" fill="#fffdf6"/><rect x="10" y="10" width="90" height="55" rx="6" fill="#80dabb"/><path d="M47 23L72 37L47 52Z" fill="white"/><path d="M13 76H60M90 76H96" stroke-width="4"/>';
+const mag='<path d="M121 104L170 155Q180 166 190 156Q198 147 189 138L139 87" fill="#fa805f"/><circle cx="102" cy="72" r="52" fill="#f6ffff"/><circle cx="102" cy="72" r="41" fill="#97e5d3"/><path d="M72 64Q76 48 93 43" stroke="#fff" stroke-width="7"/><path d="M94 55L122 72L94 89Z" fill="#fffdf6"/>';
+const clip='<rect x="40" y="46" width="137" height="104" rx="13" fill="#ff8059"/><path d="M40 79H177" /><path d="M40 48V29Q40 20 48 20H170Q177 20 177 28V48Z" fill="#fff" transform="rotate(-11 40 48)"/><path d="M49 47L68 20H90L70 47M103 47L122 20H144L124 47" fill="#152e39" transform="rotate(-11 40 48)"/><path d="M44 76L65 49H86L65 76M98 76L120 49H143L122 76M154 76L175 50V76" fill="#152e39"/><path d="M94 94L130 113L94 134Z" fill="#fff"/>';
+const plane='<path d="M24 78L192 21L146 155L101 110L73 140L70 97Z" fill="#fffef8"/><path d="M71 97L192 21L101 110" fill="#79b8f6"/><path d="M73 140L86 96L102 109Z" fill="#397bdb"/><path d="M71 97L73 140M86 96L192 21" /><path d="M21 128L46 113M53 159L68 148M30 155L49 137" stroke="#246da9"/>';
+const graph='<rect x="25" y="26" width="155" height="124" rx="17" fill="#fffdf7"/><path d="M26 55H180"/><circle cx="41" cy="41" r="4" fill="#ff7859" stroke="none"/><circle cx="55" cy="41" r="4" fill="#ffc83f" stroke="none"/><path d="M47 130V104H67V130ZM84 130V84H104V130ZM121 130V66H141V130Z" fill="#75d9b4"/><g transform="translate(124,89)"><circle cx="37" cy="37" r="36" fill="#ffcb4c"/><path d="M20 39A18 18 0 1 1 27 52M19 24V40H34"/></g>';
+const loop='<g stroke-width="19"><path d="M47 79A64 64 0 0 1 155 46" stroke="#007869"/><path d="M173 102A64 64 0 0 1 66 134" stroke="#ed7048"/></g><path d="M132 59L176 70L173 23Z" fill="#007869" stroke="#007869"/><path d="M88 119L44 108L46 155Z" fill="#ed7048" stroke="#ed7048"/>'+group(77,56,1.4,star);
+const pictures=[group(20,65,.87,camera)+mag+group(153,11,.74,star),group(7,17,.95,clip)+group(151,95,1.05,star)+group(182,83,.38,star),plane+group(32,15,.7,star),graph+group(161,10,.75,star),loop];
+const room='<rect width="300" height="206" fill="#ffdda4"/><rect x="17" y="18" width="90" height="149" rx="3" fill="#e1a363"/><path d="M17 72H107M17 125H107M31 58V32M44 58V41M73 56L62 33M33 111V87M71 111V92" stroke="#764933" stroke-width="10"/><rect x="223" y="20" width="60" height="73" fill="#fff9e7"/><circle cx="254" cy="48" r="13" fill="#ff7e58"/><path d="M225 85L250 61L280 91" fill="#63c2a5"/><path d="M68 206Q74 134 154 129Q225 130 237 206" fill="#51bda4"/><path d="M135 115V143Q149 161 170 143V110" fill="#f8b58f"/><rect x="114" y="40" width="78" height="89" rx="35" fill="#ffc69e"/><path d="M115 88Q85 39 137 29Q183 6 198 47L191 72L169 53Q155 74 115 70Z" fill="#243740"/><path d="M133 84V87M172 84V87M145 106Q153 113 162 105"/><circle cx="133" cy="85" r="15"/><circle cx="173" cy="85" r="15"/><path d="M149 85H158"/><rect x="68" y="142" width="30" height="50" rx="14" fill="#4f626a"/><path d="M83 191V205"/>';
+const street='<rect width="300" height="206" fill="#a5dbe9"/><circle cx="212" cy="46" r="26" fill="#ffdb6f" stroke="none"/><path d="M0 0L67 29V140L0 184M300 31L237 40V139L300 167" fill="#86b9c8"/><path d="M67 63H106V129L67 140M237 73H206V131L237 139" fill="#fff7de"/><path d="M0 37L67 55M0 75L67 82M260 50V82M279 47V79M82 79V94"/><path d="M0 172L106 126L206 126L300 150V206H0Z" fill="#fbdaa5"/><path d="M0 204L114 130M300 188L199 129" stroke="#ce9956"/><path d="M115 174L109 202M134 170L142 204M172 170L164 202M188 170L196 204" stroke-width="11"/><path d="M103 176L107 125Q123 106 139 124L145 176Z" fill="#fff7df"/><circle cx="123" cy="102" r="17" fill="#243740"/><path d="M158 178L164 115Q180 105 196 116L203 178Z" fill="#fb8060"/><circle cx="179" cy="94" r="17" fill="#243740"/><path d="M134 132L151 154L167 132" stroke-width="8"/>';
+const frame=(x,y,img)=>'<svg x="'+x+'" y="'+y+'" width="300" height="206" viewBox="0 0 300 206">'+img+'</svg><rect x="'+x+'" y="'+y+'" width="300" height="206" fill="none"/>';
+const tag=(x,y,w,word,b='#fffdf6',c=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="55" rx="27" fill="'+b+'" stroke="none"/>'+label(x+w/2,y+37,25,word,680,c);
+const right=(x,y)=>group(x,y,1,'<path d="M0 0H38M25 -13L38 0L25 13"/>');
+const big=d=>art(d,'0 0 790 450');
+function scene(i){
+if(i===1)return big(frame(55,74,room)+frame(435,74,street)+right(375,175)+label(205,53,27,'先在书房里讲')+label(585,53,27,'画面切到街上')+'<path d="M57 327H733" stroke="#c58c25" stroke-width="3"/>'+Array.from({length:75},(_,j)=>{let h=6+Math.abs(Math.sin(j*.38)*Math.cos(j*.95))*23;return '<path d="M'+(62+j*9)+' '+(327-h)+'v'+h*2+'" stroke="#986014" stroke-width="5"/>'}).join('')+label(395,412,32,'画面换了，说话声还在',750));
+if(i===2)return big(label(395,60,30,'同一个人，怎么会有两种评价？',730)+'<rect x="41" y="96" width="708" height="284" rx="20" fill="#fffaf0" stroke-width="3"/>'+group(68,114,.88,frame(0,0,room))+group(361,114,.88,frame(0,0,street))+group(624,114,.85,'<rect x="0" y="0" width="115" height="213" fill="#92c5dc"/><circle cx="59" cy="45" r="29" fill="#ffdd84" stroke="none"/><path d="M0 211V103H43V142H65V82H115V211Z" fill="#62b4a1"/><path d="M16 133H26M16 155H26M80 110H97M80 135H97M80 160H97"/>')+'<rect x="68" y="310" width="654" height="47" fill="#fa9d82" rx="9" stroke="none"/>'+label(206,342,25,'有人觉得你真诚',640)+label(537,342,25,'也有人觉得你幼稚',640)+'<path d="M347 104V370" stroke="#c83d20" stroke-width="5"/><path d="M334 89H360V109L347 122L334 109Z" fill="#ed6540" stroke-width="2"/>'+label(395,428,26,'先听一句完整的话，再决定在哪儿换画面',660));
+if(i===3)return big('<path d="M279 225H373M373 77V373M373 77H468M373 175H468M373 275H468M373 373H468" stroke="#3079b4"/>'+group(66,114,1.84,camera)+label(167,330,29,'我确认的版本')+['抖音','快手','小红书','视频号'].map((v,j)=>{let y=77+j*98;return '<rect x="463" y="'+(y-36)+'" width="279" height="72" rx="18" fill="#fff" stroke-width="3"/>'+label(489,y+10,27,v,730,ink,'start')+label(720,y+9,23,j===3?'列表可见':'已发布',650,j===3?'#995715':'#006857','end')}).join(''));
+if(i===4)return big(label(395,57,27,'同一条片  ·  发布后第二天早上',650)+['抖音','小红书'].map((v,j)=>{let x=49+361*j;return '<rect x="'+x+'" y="87" width="331" height="236" rx="24" fill="#fffdf6" stroke-width="3"/>'+label(x+166,141,30,v)+label(x+166,232,82,j?'770':'207',800,j?'#087361':ink)+label(x+166,288,25,j?'观看  ·  涨粉 4 人':'播放  ·  涨粉 0 人',550)}).join('')+label(395,399,29,'下一条，我想先换个开头试试。',700));
+if(i===5)return big('<defs><marker id="head" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path stroke="none" fill="#00776c" d="M0 1L7 4.5L0 8Z"/></marker></defs><g stroke-width="6" stroke="#00776c" marker-end="url(#head)"><path d="M518 72Q663 70 663 177"/><path d="M663 275Q663 383 518 383"/><path d="M266 383Q130 383 130 276"/><path d="M130 175Q130 72 263 72"/></g>'+tag(277,45,236,'看看这次的结果')+tag(545,198,225,'只改一个地方')+tag(277,352,236,'拿下一条验证')+tag(20,198,225,'留下好用的办法')+label(395,224,57,'RSI',820,'#00685f')+label(395,268,26,'越做越有经验'));
+}
+const steps=[
+['找风格','挑一个喜欢的拍法','#ffebac','#df931e','我刷到这条，为什么没划走？','先挑出最喜欢的那一下','我喜欢这种转场。人还在讲话，画面已经从书房切到了街头。','让 AI 帮我多看几条','我选好参考账号，AI 每天找新作品，把开头、声音和转场放在一起看。','同一个博主，平常的作品也值得看。'],
+['换内容','用自己的素材试试','#ffdfd1','#e36b44','换成我自己的素材，还能这样剪吗？','先想清楚这条讲给谁听','比如，刚被别人一句话刺到的人。我想聊聊，同一个人为什么会得到两种评价。','把剪法用到自己的故事里','有原声，AI 就找画面、剪片、配字幕。讲新故事，AI 还会写稿、配音、补镜头。','换段新素材，还能用上这套剪法吗？'],
+['发出去','一条片，发到四个平台','#d9ecff','#4187c0','同一条片，我要重复发四遍吗？','我确认发哪一版','视频、封面和文案准备好，我选好这一版，AI 再把它排进合适的时段。','AI 分别去发，再查一遍','提交以后，去每个平台查作品。没查清的先停下来，免得一条片发了两遍。','一次确认，四个平台分开查。'],
+['再试一次','看完数据，改一个地方','#e2e3ff','#8271c4','视频发出去了，就算做完了吗？','AI 把数据带回来，我看哪里能改','假设平均观看不到 4 秒，第 5 秒才出现分歧。这个开头值得先试改。','下次把分歧放到开头','“同一件事，怎么你说我真诚，他却嫌我幼稚？”','换开头有没有用？再试一次才知道。'],
+['RSI 循环','把经验用到下一条','#ccf2e5','#078471','AI 怎么把这次的经验用到下一条？','先记下我为什么改','我想让观众一开头就听出“真诚”和“幼稚”这两个相反的评价。','再看看改完有没有用','在同一平台找同类视频，都看发布一天后的数据。大家看得更久了吗？有更多人关注吗？','有效就留下，没用就换个办法。']
+];
+const app=$('#app');let pos=0;
+const styleFor=j=>'--t:'+steps[j][2]+';--mark:'+steps[j][3];
+function home(){return '<main><div class="intro"><h1><span>AI</span> 视频自动化'+art(group(0,2,.79,star)+group(31,26,.38,star),'0 0 54 54')+'</h1><p>从刷到一条喜欢的视频，到让 AI 帮我把下一条做得更好</p></div><div class="flow">'+steps.map(([title,sub],j)=>'<button data-n="'+(j+1)+'" class="card" style="'+styleFor(j)+'"><div class="pic">'+art(pictures[j])+'</div><div class="num">'+(j+1)+'</div><strong>'+title+'</strong><small>'+sub+'</small>'+(j===4?'':'<div class="forward">'+arrow+'</div>')+'</button>').join('')+'</div><svg class="return" viewBox="0 0 1224 109" fill="none" stroke="#087969" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1222 5V50Q1222 83 1189 83H35Q2 83 2 50V12" stroke-dasharray="10 12"/><path d="M-11 24L2 7L15 24"/></svg><div class="looptext">'+replay+'把好用的办法，带回下一轮</div></main><footer><div class="caption"><span class="homehint">点任意一步展开</span><kbd>1 – 5</kbd>直达步骤　<kbd>0</kbd>回总图　<kbd>←</kbd><kbd>→</kbd>翻页　<kbd>H</kbd>片头</div><button data-n="1" class="next">从第一步开始'+arrow+'</button></footer>'}
+function detail(n){
+ const [title,sub,tint,mark,q,k1,p1,k2,p2,note]=steps[n-1];
+ return '<main class="detail" style="'+styleFor(n-1)+'"><div class="stepname"><em>'+n+'</em>'+title+'</div><h1>'+q+'</h1><div class="spread"><div class="scene">'+scene(n)+'</div><div class="words"><div class="line"><h2>'+k1+'</h2><p>'+p1+'</p></div><div class="line"><h2>'+k2+'</h2><p>'+p2+'</p></div><div class="callout">'+note+'</div></div></div></main><footer><div class="steplist">'+steps.map(([name],j)=>'<button data-n="'+(j+1)+'" class="navitem '+(j===n-1?'active':'')+'" style="'+styleFor(j)+'" aria-pressed="'+(j===n-1)+'"><b>'+(j+1)+'</b>'+name+'</button>').join('')+'</div><button class="next" data-n="'+(n===5?0:n+1)+'">'+(n===5?'回到总图'+replay:'下一步　'+steps[n][0]+arrow)+'</button></footer>';
+}
+function introPage(){return '<main class="idcard"><div class="photo">'+art('<circle cx="245" cy="240" r="202" fill="#ffe5a1"/><clipPath id="face"><circle cx="245" cy="240" r="200"/></clipPath><g clip-path="url(#face)">'+group(-28,40,1.8,room)+'</g>'+group(375,45,1.7,star)+group(444,126,.8,star)+group(43,316,2,brand.slice(brand.indexOf(">")+1,-6)),'0 0 500 480')+'</div><div><div class="badge">AI 实战分享</div><h1>老谢</h1><h2>企业软件架构师</h2><p>把剪法变成可重复的步骤</p><p>从一个转场讲到下一次选题</p></div></main><footer><div></div><button data-n="0" class="next">回到总图 '+arrow+'</button></footer>'}
+function fullLabel(){const on=!!document.fullscreenElement||document.body.classList.contains('stage');$('#full').innerHTML=icon(on?'<path d="M5 14H14V5M26 5V14H35M5 26H14V35M26 35V26H35"/>':'<path d="M14 5H5V14M26 5H35V14M5 26V35H14M35 26V35H26"/>')+(on?'退出演示':'演示')}
+function show(n){
+ pos=n===10?10:(n+6)%6;
+ app.innerHTML='<header><button class="brand" data-n="0" aria-label="AI 视频自动化总图">'+brand+(pos===10?'老谢聊 AI':pos?'AI 视频自动化':'老谢聊 AI')+'</button><div class="topnav">'+(pos?'<button class="action" data-n="0">'+back+'回到总图</button>':'<button class="action" data-n="10">片头</button>')+'<button class="action" id="full"></button></div></header>'+(pos===10?introPage():pos?detail(pos):home());
+ fullLabel();window.scrollTo(0,0)
+}
+async function fullscreen(){if(document.body.classList.contains('stage')||document.fullscreenElement){document.body.classList.remove('stage');if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});fullLabel();return}document.body.classList.add('stage');document.activeElement?.blur();fullLabel();try{await document.documentElement.requestFullscreen()}catch{}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('stage');fullLabel()});
+app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b)return;if(b.id==='full')fullscreen();else show(+b.dataset.n)});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.repeat)return;
+ if(e.key.toLowerCase()==='h')show(pos===10?0:10);else if(e.key==='Escape'&&document.body.classList.contains('stage'))fullscreen();else if(/^[0-5]$/.test(e.key))show(+e.key);
+ else if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&document.activeElement.tagName!=='BUTTON'))show(pos===10?0:pos+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(pos===10?0:pos-1);
+ else if(e.key==='Home'||e.key==='Escape')show(0);
+ else if(e.key.toLowerCase()==='f')fullscreen();else return;
+ e.preventDefault()
+});
+show(0);
+</script></body></html>
